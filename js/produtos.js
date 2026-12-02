@@ -3,11 +3,12 @@
 //  Para mudar o catálogo, edite só este arquivo (Bloco de Notas).
 //  - foto: nome do arquivo na pasta img (deixe "" se ainda não tem foto)
 //  - opcoes: "tamanho", "numero", "cor" ou "" (sem opção)
+//  - ca: número do CA (deixe "" se ainda não tem)
 // ============================================================
 
 const CATEGORIAS = [
   { id: "luvas",      nome: "Luvas",             resumo: "Vaqueta, pigmentada, anticorte, nitrílica…", foto: "luva-vaqueta.webp" },
-  { id: "calcados",   nome: "Calçados",          resumo: "Botinas de elástico, cadarço e para eletricista", foto: "botina-elastico.webp" },
+  { id: "calcados",   nome: "Calçados",          resumo: "Botinas bico PVC, composite, elástico e eletricista", foto: "botina-elastico.webp" },
   { id: "oculos",     nome: "Óculos",            resumo: "Águia, RJ e de sobrepor", foto: "" },
   { id: "capacetes",  nome: "Capacetes",         resumo: "Capacete de segurança", foto: "" },
   { id: "auditiva",   nome: "Proteção auditiva", resumo: "Protetor auricular", foto: "" },
@@ -25,6 +26,8 @@ const PRODUTOS = [
   { id: "luva-raspa",       cat: "luvas", nome: "Luva Raspa Cano Longo",   desc: "Protege mãos e antebraços do calor e das fagulhas da solda.",    foto: "",                     opcoes: "" },
 
   // ---------- CALÇADOS ----------
+  { id: "botina-pvc",       cat: "calcados", nome: "Botina Bico de PVC",       desc: "Biqueira de PVC: protege os dedos e é leve para o dia todo.", foto: "", opcoes: "numero", ca: "37385" },
+  { id: "botina-composite", cat: "calcados", nome: "Botina Bico Composite",    desc: "Biqueira de composite: leve, não conduz eletricidade nem frio.", foto: "", opcoes: "numero", ca: "45682" },
   { id: "botina-elastico",    cat: "calcados", nome: "Botina de Elástico",    desc: "Calça fácil e protege os pés no dia a dia da obra.",   foto: "botina-elastico.webp", opcoes: "numero" },
   { id: "botina-cadarco",     cat: "calcados", nome: "Botina de Cadarço",     desc: "Mais firmeza no tornozelo para quem anda o dia todo.", foto: "",                     opcoes: "numero" },
   { id: "botina-eletricista", cat: "calcados", nome: "Botina de Eletricista", desc: "Sem partes de metal, própria para trabalho com eletricidade.", foto: "",              opcoes: "numero" },

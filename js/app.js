@@ -180,13 +180,14 @@
     function desenhar() {
       $$("[data-f]", app).forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === filtro));
       const lista = PRODUTOS.filter((p) => (filtro === "todos" || p.cat === filtro) &&
-        (!termo || normal(p.nome + " " + p.desc + " " + catPorId[p.cat].nome).includes(normal(termo))));
+        (!termo || normal(p.nome + " " + p.desc + " " + (p.ca || "") + " " + catPorId[p.cat].nome).includes(normal(termo))));
       $("#contagem").textContent = `Mostrando ${lista.length} de ${PRODUTOS.length} produtos · Preços sob consulta`;
       $("#grade").innerHTML = lista.length ? lista.map((p) => `
         <article class="prod">
           ${foto(p.foto, p.nome, p.nome)}
           <span class="etiqueta">${esc(catPorId[p.cat].nome)}</span>
           <h2>${esc(p.nome)}</h2>
+          ${p.ca ? `<span class="ca">CA ${esc(p.ca)}</span>` : ""}
           <p>${esc(p.desc)}</p>
           <div class="prod-acoes">
             ${seletor(p.opcoes, "", `data-op="${p.id}"`)}
@@ -230,7 +231,7 @@
       grupos[kit].forEach((i) => {
         const p = prodPorId[i.id]; if (!p) return;
         const op = descOpcao(p, i.opcao);
-        linhas.push("• " + i.qtd + "x " + p.nome + (op ? " – " + op : ""));
+        linhas.push("• " + i.qtd + "x " + p.nome + (op ? " – " + op : "") + (p.ca ? " – CA " + p.ca : ""));
       });
     });
     if (dados.obs) linhas.push("", "Obs.: " + dados.obs);
@@ -265,7 +266,7 @@
             <div class="item">
               ${foto(p.foto, "", "")}
               <div>
-                <p class="item-nome">${esc(p.nome)}</p>
+                <p class="item-nome">${esc(p.nome)}${p.ca ? ` <small class="ca">CA ${esc(p.ca)}</small>` : ""}</p>
                 ${i.kit ? `<div class="item-kit">${esc(i.kit)}</div>` : ""}
                 ${seletor(p.opcoes, i.opcao, `data-opcao="${n}"`)}
               </div>

@@ -187,3 +187,5 @@ fieldset{border:0;padding:0;margin:0 0 14px}
   .item{grid-template-columns:56px 1fr} .item .foto{width:56px;height:56px}
   .item-dir{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
 }
+.ca{display:inline-block;font-size:13px;font-weight:700;color:var(--preto);background:var(--amarelo);border-radius:6px;padding:1px 7px;width:max-content}
+.item-nome .ca{vertical-align:middle;margin-left:4px}
