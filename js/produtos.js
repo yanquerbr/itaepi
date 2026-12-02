@@ -7,47 +7,65 @@
 // ============================================================
 
 const CATEGORIAS = [
-  { id: "luvas",      nome: "Luvas",             resumo: "Vaqueta, pigmentada, anticorte, nitrílica…", foto: "luva-vaqueta.webp" },
-  { id: "calcados",   nome: "Calçados",          resumo: "Botinas bico PVC, composite, elástico e eletricista", foto: "botina-elastico.webp" },
-  { id: "oculos",     nome: "Óculos",            resumo: "Águia, RJ e de sobrepor", foto: "" },
-  { id: "capacetes",  nome: "Capacetes",         resumo: "Capacete de segurança", foto: "" },
-  { id: "auditiva",   nome: "Proteção auditiva", resumo: "Protetor auricular", foto: "" },
-  { id: "visibilidade", nome: "Visibilidade",    resumo: "Colete refletivo", foto: "" },
-  { id: "solda",      nome: "Solda",             resumo: "Máscara de solda", foto: "" }
+  { id: "luvas",        nome: "Luvas",             resumo: "Vaqueta, raspa, PU, nitrilon, látex, anticorte…", foto: "luva-vaqueta.webp" },
+  { id: "calcados",     nome: "Calçados",          resumo: "Botinas bico PVC, composite, elástico e eletricista", foto: "botina-elastico.webp" },
+  { id: "oculos",       nome: "Óculos",            resumo: "Águia, RJ e de sobrepor", foto: "oculos-aguia.webp" },
+  { id: "capacetes",    nome: "Capacetes",         resumo: "Capacete de segurança", foto: "capacete.webp" },
+  { id: "auditiva",     nome: "Proteção auditiva", resumo: "Protetor auricular", foto: "" },
+  { id: "visibilidade", nome: "Visibilidade",      resumo: "Colete refletivo", foto: "colete.webp" },
+  { id: "solda",        nome: "Solda e raspa",     resumo: "Máscara de solda, avental, blusão e perneira de raspa", foto: "avental-raspa-manga.webp" },
+  { id: "chuva",        nome: "Chuva",             resumo: "Capa de chuva e conjuntos impermeáveis", foto: "capa-chuva-amarela.webp" }
 ];
 
 const PRODUTOS = [
   // ---------- LUVAS ----------
-  { id: "luva-vaqueta",     cat: "luvas", nome: "Luva Vaqueta Mista",      desc: "Couro resistente. Ideal para montagem, manutenção e uso geral.", foto: "luva-vaqueta.webp",    opcoes: "tamanho" },
-  { id: "luva-pigmentada",  cat: "luvas", nome: "Luva Pigmentada",         desc: "Mais firmeza para segurar tijolos e ferramentas.",               foto: "luva-pigmentada.webp", opcoes: "tamanho" },
-  { id: "luva-anticorte",   cat: "luvas", nome: "Luva Anticorte",          desc: "Proteção contra cortes no manuseio de chapas e vidros.",         foto: "luva-anticorte.webp",  opcoes: "tamanho" },
-  { id: "luva-nitrilica",   cat: "luvas", nome: "Luva Nitrílica",          desc: "Resiste a óleo, graxa e produtos químicos leves.",               foto: "",                     opcoes: "tamanho" },
-  { id: "luva-vulcanizada", cat: "luvas", nome: "Luva Vulcanizada",        desc: "Pega firme para carga, descarga e materiais pesados.",           foto: "",                     opcoes: "tamanho" },
-  { id: "luva-raspa",       cat: "luvas", nome: "Luva Raspa Cano Longo",   desc: "Protege mãos e antebraços do calor e das fagulhas da solda.",    foto: "",                     opcoes: "" },
+  { id: "luva-vaqueta",      cat: "luvas", nome: "Luva Vaqueta Mista",        desc: "Couro resistente. Ideal para montagem, manutenção e uso geral.",      foto: "luva-vaqueta.webp",          opcoes: "tamanho" },
+  { id: "luva-pigmentada",   cat: "luvas", nome: "Luva Pigmentada",           desc: "Mais firmeza para segurar tijolos e ferramentas.",                    foto: "luva-pigmentada.webp",       opcoes: "tamanho" },
+  { id: "luva-pano",         cat: "luvas", nome: "Luva de Pano",              desc: "Tricotada, preta ou branca, com pontos antiderrapantes.",             foto: "luva-pano.webp",             opcoes: "" },
+  { id: "luva-pu",           cat: "luvas", nome: "Luva PU",                   desc: "Leve e com ótimo tato para montagem e trabalhos de precisão.",       foto: "luva-pu.webp",               opcoes: "tamanho" },
+  { id: "luva-nitrilon",     cat: "luvas", nome: "Luva Nitrilon",             desc: "Palma emborrachada que segura firme, mesmo com óleo e umidade.",     foto: "luva-nitrilon.webp",         opcoes: "tamanho" },
+  { id: "luva-latex",        cat: "luvas", nome: "Luva Látex",                desc: "Protege as mãos na limpeza e no contato com água e produtos.",       foto: "luva-latex.webp",            opcoes: "tamanho" },
+  { id: "luva-vulcanizada",  cat: "luvas", nome: "Luva Vulcanizada",          desc: "Pega firme para carga, descarga e materiais pesados.",               foto: "luva-vulcanizada.webp",      opcoes: "tamanho" },
+  { id: "luva-anticorte",    cat: "luvas", nome: "Luva Anticorte",            desc: "Proteção contra cortes no manuseio de chapas e vidros.",             foto: "luva-anticorte.webp",        opcoes: "tamanho" },
+  { id: "luva-gorila",       cat: "luvas", nome: "Luva Gorila Anti-impacto",  desc: "Reforço no dorso contra pancadas e esmagamento.",                    foto: "luva-gorila.webp",           opcoes: "tamanho" },
+  { id: "luva-raspa-curta",  cat: "luvas", nome: "Luva Raspa Curta",          desc: "Couro de raspa para serviços pesados e abrasivos.",                  foto: "luva-raspa-curta.webp",      opcoes: "" },
+  { id: "luva-raspa",        cat: "luvas", nome: "Luva Raspa Cano Longo",     desc: "Protege mãos e antebraços do calor e das fagulhas da solda.",        foto: "luva-raspa.webp",            opcoes: "" },
+  { id: "luva-alta-temp",    cat: "luvas", nome: "Luva Alta Temperatura",     desc: "Para solda e trabalhos perto de calor intenso.",                     foto: "luva-alta-temperatura.webp", opcoes: "" },
 
   // ---------- CALÇADOS ----------
-  { id: "botina-pvc",       cat: "calcados", nome: "Botina Bico de PVC",       desc: "Biqueira de PVC: protege os dedos e é leve para o dia todo.", foto: "", opcoes: "numero", ca: "37385" },
-  { id: "botina-composite", cat: "calcados", nome: "Botina Bico Composite",    desc: "Biqueira de composite: leve, não conduz eletricidade nem frio.", foto: "", opcoes: "numero", ca: "45682" },
-  { id: "botina-elastico",    cat: "calcados", nome: "Botina de Elástico",    desc: "Calça fácil e protege os pés no dia a dia da obra.",   foto: "botina-elastico.webp", opcoes: "numero" },
-  { id: "botina-cadarco",     cat: "calcados", nome: "Botina de Cadarço",     desc: "Mais firmeza no tornozelo para quem anda o dia todo.", foto: "",                     opcoes: "numero" },
-  { id: "botina-eletricista", cat: "calcados", nome: "Botina de Eletricista", desc: "Sem partes de metal, própria para trabalho com eletricidade.", foto: "",              opcoes: "numero" },
+  { id: "botina-pvc",         cat: "calcados", nome: "Botina Bico de PVC",    desc: "Biqueira de PVC: protege os dedos e é leve para o dia todo.",     foto: "",                     opcoes: "numero", ca: "37385" },
+  { id: "botina-composite",   cat: "calcados", nome: "Botina Bico Composite", desc: "Biqueira de composite: leve, não conduz eletricidade nem frio.", foto: "",                     opcoes: "numero", ca: "45682" },
+  { id: "botina-elastico",    cat: "calcados", nome: "Botina de Elástico",    desc: "Calça fácil e protege os pés no dia a dia da obra.",             foto: "botina-elastico.webp", opcoes: "numero" },
+  { id: "botina-cadarco",     cat: "calcados", nome: "Botina de Cadarço",     desc: "Mais firmeza no tornozelo para quem anda o dia todo.",           foto: "",                     opcoes: "numero" },
+  { id: "botina-eletricista", cat: "calcados", nome: "Botina de Eletricista", desc: "Sem partes de metal, própria para trabalho com eletricidade.",   foto: "",                     opcoes: "numero" },
 
   // ---------- ÓCULOS ----------
-  { id: "oculos-aguia",    cat: "oculos", nome: "Óculos Águia",       desc: "4 cores: incolor, cinza, verde e amarelo.", foto: "", opcoes: "cor" },
-  { id: "oculos-rj",       cat: "oculos", nome: "Óculos RJ",          desc: "4 cores: incolor, cinza, verde e amarelo.", foto: "", opcoes: "cor" },
-  { id: "oculos-sobrepor", cat: "oculos", nome: "Óculos de Sobrepor", desc: "Usa por cima dos óculos de grau.",           foto: "", opcoes: "" },
+  { id: "oculos-aguia",    cat: "oculos", nome: "Óculos Águia",       desc: "4 cores: incolor, cinza, verde e amarelo.", foto: "oculos-aguia.webp",    opcoes: "cor" },
+  { id: "oculos-rj",       cat: "oculos", nome: "Óculos RJ",          desc: "Haste regulável. 4 cores: incolor, cinza, verde e amarelo.", foto: "oculos-rj.webp", opcoes: "cor" },
+  { id: "oculos-sobrepor", cat: "oculos", nome: "Óculos de Sobrepor", desc: "Usa por cima dos óculos de grau.",           foto: "oculos-sobrepor.webp", opcoes: "" },
 
-  // ---------- OUTROS ----------
-  { id: "capacete",        cat: "capacetes",    nome: "Capacete de Segurança", desc: "Protege a cabeça contra quedas de objetos e batidas.",       foto: "", opcoes: "" },
-  { id: "protetor",        cat: "auditiva",     nome: "Protetor Auricular",    desc: "Reduz o ruído de máquinas e ferramentas.",                   foto: "", opcoes: "" },
-  { id: "colete",          cat: "visibilidade", nome: "Colete Refletivo",      desc: "Deixa o trabalhador visível perto de máquinas e veículos.", foto: "", opcoes: "" },
-  { id: "mascara-solda",   cat: "solda",        nome: "Máscara de Solda",      desc: "Protege rosto e olhos da luz e das fagulhas da solda.",      foto: "", opcoes: "" }
+  // ---------- CABEÇA, OUVIDO E VISIBILIDADE ----------
+  { id: "capacete", cat: "capacetes",    nome: "Capacete de Segurança", desc: "Protege a cabeça contra quedas de objetos e batidas.",       foto: "capacete.webp", opcoes: "" },
+  { id: "protetor", cat: "auditiva",     nome: "Protetor Auricular",    desc: "Reduz o ruído de máquinas e ferramentas.",                   foto: "",              opcoes: "" },
+  { id: "colete",   cat: "visibilidade", nome: "Colete Refletivo",      desc: "Deixa o trabalhador visível perto de máquinas e veículos.", foto: "colete.webp",   opcoes: "" },
+
+  // ---------- SOLDA E RASPA ----------
+  { id: "mascara-solda",       cat: "solda", nome: "Máscara de Solda",              desc: "Protege rosto e olhos da luz e das fagulhas da solda.", foto: "",                         opcoes: "" },
+  { id: "avental-raspa",       cat: "solda", nome: "Avental de Raspa sem Manga",    desc: "Protege o tronco e as pernas das fagulhas.",            foto: "avental-raspa.webp",       opcoes: "" },
+  { id: "avental-raspa-manga", cat: "solda", nome: "Avental de Raspa com Manga",    desc: "Cobre também os braços para solda mais pesada.",        foto: "avental-raspa-manga.webp", opcoes: "" },
+  { id: "blusao-raspa",        cat: "solda", nome: "Blusão de Raspa",               desc: "Proteção completa do tronco e dos braços.",             foto: "blusao-raspa.webp",        opcoes: "tamanho" },
+  { id: "perneira-raspa",      cat: "solda", nome: "Perneira de Raspa",             desc: "Protege canelas e peito do pé das fagulhas.",           foto: "perneira-raspa.webp",      opcoes: "" },
+
+  // ---------- CHUVA ----------
+  { id: "capa-chuva-amarela",   cat: "chuva", nome: "Capa de Chuva Amarela",            desc: "Capa longa com capuz, fácil de ver na obra.",          foto: "capa-chuva-amarela.webp",          opcoes: "tamanho" },
+  { id: "conjunto-transparente", cat: "chuva", nome: "Conjunto Capa de Chuva Transparente", desc: "Blusa com capuz e calça, leve e prática.",      foto: "conjunto-chuva-transparente.webp", opcoes: "tamanho" },
+  { id: "conjunto-motoqueiro",  cat: "chuva", nome: "Conjunto Motoqueiro",              desc: "Jaqueta e calça impermeáveis para quem anda de moto.", foto: "conjunto-motoqueiro.webp",         opcoes: "tamanho" }
 ];
 
 const KITS = [
   { id: "kit-pedreiro",  nome: "Kit Pedreiro",          itens: ["capacete", "oculos-aguia", "luva-pigmentada", "botina-elastico", "protetor"] },
   { id: "kit-visitante", nome: "Kit Visitante de Obra", itens: ["capacete", "oculos-sobrepor", "colete"] },
-  { id: "kit-soldador",  nome: "Kit Soldador",          itens: ["mascara-solda", "luva-raspa", "botina-elastico", "oculos-aguia"] },
+  { id: "kit-soldador",  nome: "Kit Soldador",          itens: ["mascara-solda", "luva-raspa", "avental-raspa", "perneira-raspa", "botina-elastico", "oculos-aguia"] },
   { id: "kit-carga",     nome: "Kit Carga e Descarga",  itens: ["luva-vulcanizada", "botina-elastico", "colete", "capacete"] }
 ];
 
