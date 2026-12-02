@@ -8,7 +8,7 @@
 
 const CATEGORIAS = [
   { id: "luvas",        nome: "Luvas",             resumo: "Vaqueta, raspa, PU, nitrilon, látex, anticorte…", foto: "luva-vaqueta.webp" },
-  { id: "calcados",     nome: "Calçados",          resumo: "Botinas bico PVC, composite, elástico e eletricista", foto: "botina-elastico.webp" },
+  { id: "calcados",     nome: "Calçados",          resumo: "Botinas bico PVC, composite, nobuck, manobreiro e sem bico", foto: "botina-elastico.webp" },
   { id: "oculos",       nome: "Óculos",            resumo: "Águia, RJ e de sobrepor", foto: "oculos-aguia.webp" },
   { id: "capacetes",    nome: "Capacetes",         resumo: "Capacete de segurança", foto: "capacete.webp" },
   { id: "auditiva",     nome: "Proteção auditiva", resumo: "Protetor auricular", foto: "" },
@@ -33,11 +33,12 @@ const PRODUTOS = [
   { id: "luva-alta-temp",    cat: "luvas", nome: "Luva Alta Temperatura",     desc: "Para solda e trabalhos perto de calor intenso.",                     foto: "luva-alta-temperatura.webp", opcoes: "" },
 
   // ---------- CALÇADOS ----------
-  { id: "botina-pvc",         cat: "calcados", nome: "Botina Bico de PVC",    desc: "Biqueira de PVC: protege os dedos e é leve para o dia todo.",     foto: "",                     opcoes: "numero", ca: "37385" },
-  { id: "botina-composite",   cat: "calcados", nome: "Botina Bico Composite", desc: "Biqueira de composite: leve, não conduz eletricidade nem frio.", foto: "",                     opcoes: "numero", ca: "45682" },
-  { id: "botina-elastico",    cat: "calcados", nome: "Botina de Elástico",    desc: "Calça fácil e protege os pés no dia a dia da obra.",             foto: "botina-elastico.webp", opcoes: "numero" },
-  { id: "botina-cadarco",     cat: "calcados", nome: "Botina de Cadarço",     desc: "Mais firmeza no tornozelo para quem anda o dia todo.",           foto: "",                     opcoes: "numero" },
-  { id: "botina-eletricista", cat: "calcados", nome: "Botina de Eletricista", desc: "Sem partes de metal, própria para trabalho com eletricidade.",   foto: "",                     opcoes: "numero" },
+  { id: "botina-pvc",       cat: "calcados", nome: "Botina de Elástico Bico de PVC", desc: "Calça fácil, biqueira de PVC e sem partes de metal: serve também para eletricista.", foto: "botina-elastico.webp",  opcoes: "numero", ca: "37385" },
+  { id: "botina-composite", cat: "calcados", nome: "Botina Bico Composite",          desc: "Biqueira de composite: leve, não conduz eletricidade nem frio.",                  foto: "botina-composite.webp", opcoes: "numero", ca: "45682" },
+  { id: "botina-nobuck",    cat: "calcados", nome: "Botina Nobuck Marluvas",         desc: "Couro nobuck com cadarço, confortável e resistente.",                             foto: "botina-nobuck.webp",    opcoes: "numero" },
+  { id: "botina-manobreiro", cat: "calcados", nome: "Botina Manobreiro",             desc: "Cano mais alto com cadarço, mais firmeza no tornozelo.",                          foto: "botina-manobreiro.webp", opcoes: "numero" },
+  { id: "botina-sem-bico",  cat: "calcados", nome: "Botina sem Bico",                desc: "Botina de elástico sem biqueira, para quem não precisa de bico.",                 foto: "botina-sem-bico.webp",  opcoes: "numero" },
+  { id: "sapato-sem-bico",  cat: "calcados", nome: "Sapato sem Bico",                desc: "Sapato de segurança baixo, leve para o dia a dia.",                               foto: "sapato-sem-bico.webp",  opcoes: "numero" },
 
   // ---------- ÓCULOS ----------
   { id: "oculos-aguia",    cat: "oculos", nome: "Óculos Águia",       desc: "4 cores: incolor, cinza, verde e amarelo.", foto: "oculos-aguia.webp",    opcoes: "cor" },
@@ -63,10 +64,10 @@ const PRODUTOS = [
 ];
 
 const KITS = [
-  { id: "kit-pedreiro",  nome: "Kit Pedreiro",          itens: ["capacete", "oculos-aguia", "luva-pigmentada", "botina-elastico", "protetor"] },
+  { id: "kit-pedreiro",  nome: "Kit Pedreiro",          itens: ["capacete", "oculos-aguia", "luva-pigmentada", "botina-pvc", "protetor"] },
   { id: "kit-visitante", nome: "Kit Visitante de Obra", itens: ["capacete", "oculos-sobrepor", "colete"] },
-  { id: "kit-soldador",  nome: "Kit Soldador",          itens: ["mascara-solda", "luva-raspa", "avental-raspa", "perneira-raspa", "botina-elastico", "oculos-aguia"] },
-  { id: "kit-carga",     nome: "Kit Carga e Descarga",  itens: ["luva-vulcanizada", "botina-elastico", "colete", "capacete"] }
+  { id: "kit-soldador",  nome: "Kit Soldador",          itens: ["mascara-solda", "luva-raspa", "avental-raspa", "perneira-raspa", "botina-pvc", "oculos-aguia"] },
+  { id: "kit-carga",     nome: "Kit Carga e Descarga",  itens: ["luva-vulcanizada", "botina-pvc", "colete", "capacete"] }
 ];
 
 const OPCOES = {
