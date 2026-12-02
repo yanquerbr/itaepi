@@ -100,7 +100,7 @@
           <td class="n"><input data-n="${n}" data-k="qtd" value="${i.qtd}" inputmode="numeric" aria-label="Quantidade" style="text-align:center"></td>
         </tr>`).join("")}</tbody>
       </table>
-      ${itens.length > MAX_LINHAS ? `<div class="alerta">O modelo tem ${MAX_LINHAS} linhas e esta cotação tem ${itens.length}. Só as 20 primeiras entram no Excel: junte itens parecidos ou faça em duas cotações.</div>` : ""}
+      ${itens.length > MAX_LINHAS ? `<p style="color:var(--cinza);font-size:14px;margin:8px 0 0">O modelo tem ${MAX_LINHAS} linhas; vou criar mais ${itens.length - MAX_LINHAS} no Excel automaticamente.</p>` : ""}
       <div class="linha-botoes"><button type="button" class="btn" id="baixar">Baixar cotação em Excel</button></div>`;
     $("#baixar").addEventListener("click", baixar);
   }
@@ -147,7 +147,39 @@
           return ini + novo + fcel + resto + fim;
         });
       }
-      s = s.replace(/(<c r="F25"[^>]*>[\s\S]*?)<v>[^<]*<\/v>/, "$1");
+      // Mais de 20 itens: cria linhas extras e empurra o TOTAL para baixo
+      const extra = Math.max(0, lista.length - MAX_LINHAS);
+      if (extra) {
+        const mover = (ref) => ref.replace(/([A-Z]+)(\d+)/g, (m, c, n) => (+n >= 25 ? c + (+n + extra) : m));
+        s = s.replace(/<row r="(\d+)"([^>]*)>([\s\S]*?)<\/row>/g, (m, n, at, corpo) => {
+          if (+n < 25) return m;
+          corpo = corpo.replace(/ r="([A-Z]+\d+)"/g, (x, ref) => ` r="${mover(ref)}"`);
+          return `<row r="${+n + extra}"${at}>${corpo}</row>`;
+        });
+        const modelo = s.match(/<row r="24"([^>]*)>([\s\S]*?)<\/row>/);
+        const st = {};
+        "ABCDEF".split("").forEach((c) => { const x = modelo[2].match(new RegExp(`<c r="${c}24" s="(\\d+)"`)); st[c] = x ? x[1] : "0"; });
+        let novas = "";
+        for (let k = 0; k < extra; k++) {
+          const r = 25 + k, i = lista[MAX_LINHAS + k];
+          novas += `<row r="${r}"${modelo[1]}>` + celNum(`A${r}`, st.A, r - 4) + celTexto(`B${r}`, st.B, i.desc) + celTexto(`C${r}`, st.C, i.unid) +
+            celNum(`D${r}`, st.D, i.qtd) + celVazia(`E${r}`, st.E) + `<c r="F${r}" s="${st.F}"><f>D${r}*E${r}</f></c></row>`;
+        }
+        s = s.replace(/(<row r="24"[\s\S]*?<\/row>)/, "$1" + novas);
+        s = s.replace(/SUM\(F5:F24\)/, `SUM(F5:F${24 + extra})`);
+        s = s.replace(/<mergeCell ref="([A-Z]+\d+):([A-Z]+\d+)"\/>/g, (m, a, b) => `<mergeCell ref="${mover(a)}:${mover(b)}"/>`);
+        s = s.replace(/<dimension ref="([A-Z]+\d+):([A-Z]+)(\d+)"\/>/, (m, a, c, n) => `<dimension ref="${a}:${c}${+n + extra}"/>`);
+      }
+      s = s.replace(/(<c r="F\d+"[^>]*>(?:(?!<\/c>)[\s\S])*?SUM\(F5[\s\S]*?)<v>[^<]*<\/v>/, "$1");
+
+      // Remove a cadeia de cálculo antiga (o Excel recria sozinho)
+      if (zip.file("xl/calcChain.xml")) {
+        zip.remove("xl/calcChain.xml");
+        let rel = await zip.file("xl/_rels/workbook.xml.rels").async("string");
+        zip.file("xl/_rels/workbook.xml.rels", rel.replace(/<Relationship[^>]*calcChain[^>]*\/>/, ""));
+        let ct = await zip.file("[Content_Types].xml").async("string");
+        zip.file("[Content_Types].xml", ct.replace(/<Override[^>]*calcChain[^>]*\/>/, ""));
+      }
       zip.file("xl/worksheets/sheet1.xml", s);
 
       let wb = await zip.file("xl/workbook.xml").async("string");
