@@ -13,7 +13,7 @@ const CATEGORIAS = [
   { id: "capacetes",    nome: "Capacetes",         resumo: "Capacete de segurança", foto: "capacete.webp" },
   { id: "auditiva",     nome: "Proteção auditiva", resumo: "Plugs de silicone e espuma, abafador concha", foto: "plug-silicone-15db.webp" },
   { id: "visibilidade", nome: "Visibilidade",      resumo: "Colete refletivo", foto: "colete.webp" },
-  { id: "solda",        nome: "Solda e raspa",     resumo: "Máscara de solda, avental, blusão e perneira de raspa", foto: "avental-raspa-manga.webp" },
+  { id: "solda",        nome: "Solda e raspa",     resumo: "Máscara de solda, avental, blusão e perneira de raspa", foto: "mascara-solda.webp" },
   { id: "chuva",        nome: "Chuva",             resumo: "Capa de chuva e conjuntos impermeáveis", foto: "capa-chuva-amarela.webp" }
 ];
 
@@ -55,7 +55,7 @@ const PRODUTOS = [
   { id: "colete",   cat: "visibilidade", nome: "Colete Refletivo",      desc: "Deixa o trabalhador visível perto de máquinas e veículos.", foto: "colete.webp",   opcoes: "" },
 
   // ---------- SOLDA E RASPA ----------
-  { id: "mascara-solda",       cat: "solda", nome: "Máscara de Solda",              desc: "Protege rosto e olhos da luz e das fagulhas da solda.", foto: "",                         opcoes: "" },
+  { id: "mascara-solda",       cat: "solda", nome: "Máscara de Solda",              desc: "Protege rosto e olhos da luz e das fagulhas da solda.", foto: "mascara-solda.webp",       opcoes: "", ca: "14202" },
   { id: "avental-raspa",       cat: "solda", nome: "Avental de Raspa sem Manga",    desc: "Protege o tronco e as pernas das fagulhas.",            foto: "avental-raspa.webp",       opcoes: "" },
   { id: "avental-raspa-manga", cat: "solda", nome: "Avental de Raspa com Manga",    desc: "Cobre também os braços para solda mais pesada.",        foto: "avental-raspa-manga.webp", opcoes: "" },
   { id: "blusao-raspa",        cat: "solda", nome: "Blusão de Raspa",               desc: "Proteção completa do tronco e dos braços.",             foto: "blusao-raspa.webp",        opcoes: "tamanho" },
