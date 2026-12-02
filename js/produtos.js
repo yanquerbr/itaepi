@@ -11,7 +11,7 @@ const CATEGORIAS = [
   { id: "calcados",     nome: "Calçados",          resumo: "Botinas bico PVC, composite, nobuck, manobreiro e sem bico", foto: "botina-elastico.webp" },
   { id: "oculos",       nome: "Óculos",            resumo: "Águia, RJ e de sobrepor", foto: "oculos-aguia.webp" },
   { id: "capacetes",    nome: "Capacetes",         resumo: "Capacete de segurança", foto: "capacete.webp" },
-  { id: "auditiva",     nome: "Proteção auditiva", resumo: "Protetor auricular", foto: "" },
+  { id: "auditiva",     nome: "Proteção auditiva", resumo: "Plugs de silicone e espuma, abafador concha", foto: "plug-silicone-15db.webp" },
   { id: "visibilidade", nome: "Visibilidade",      resumo: "Colete refletivo", foto: "colete.webp" },
   { id: "solda",        nome: "Solda e raspa",     resumo: "Máscara de solda, avental, blusão e perneira de raspa", foto: "avental-raspa-manga.webp" },
   { id: "chuva",        nome: "Chuva",             resumo: "Capa de chuva e conjuntos impermeáveis", foto: "capa-chuva-amarela.webp" }
@@ -47,7 +47,11 @@ const PRODUTOS = [
 
   // ---------- CABEÇA, OUVIDO E VISIBILIDADE ----------
   { id: "capacete", cat: "capacetes",    nome: "Capacete de Segurança", desc: "Protege a cabeça contra quedas de objetos e batidas. Várias cores.", foto: "capacete.webp", opcoes: "corCapacete" },
-  { id: "protetor", cat: "auditiva",     nome: "Protetor Auricular",    desc: "Reduz o ruído de máquinas e ferramentas.",                   foto: "",              opcoes: "" },
+  { id: "plug-silicone-15", cat: "auditiva", nome: "Plug de Silicone 15dB",  desc: "Protetor de inserção reutilizável, com cordão e estojo.",       foto: "plug-silicone-15db.webp", opcoes: "", ca: "19578" },
+  { id: "plug-silicone-18", cat: "auditiva", nome: "Plug de Silicone 18dB",  desc: "Mais atenuação de ruído, com cordão e estojo.",                  foto: "plug-silicone-18db.webp", opcoes: "", ca: "11512" },
+  { id: "plug-espuma",      cat: "auditiva", nome: "Plug de Espuma",         desc: "Macio e descartável, se molda ao ouvido.",                       foto: "plug-espuma.webp",        opcoes: "", ca: "5674" },
+  { id: "concha-capacete",  cat: "auditiva", nome: "Abafador Concha para Capacete", desc: "Encaixa no capacete de segurança.",                       foto: "concha-capacete.webp",    opcoes: "", ca: "28007" },
+  { id: "concha-comum",     cat: "auditiva", nome: "Abafador Concha Comum",  desc: "Com arco na cabeça, para ruído alto e contínuo.",                foto: "concha-comum.webp",       opcoes: "", ca: "19079" },
   { id: "colete",   cat: "visibilidade", nome: "Colete Refletivo",      desc: "Deixa o trabalhador visível perto de máquinas e veículos.", foto: "colete.webp",   opcoes: "" },
 
   // ---------- SOLDA E RASPA ----------
@@ -64,7 +68,7 @@ const PRODUTOS = [
 ];
 
 const KITS = [
-  { id: "kit-pedreiro",  nome: "Kit Pedreiro",          itens: ["capacete", "oculos-aguia", "luva-pigmentada", "botina-pvc", "protetor"] },
+  { id: "kit-pedreiro",  nome: "Kit Pedreiro",          itens: ["capacete", "oculos-aguia", "luva-pigmentada", "botina-pvc", "plug-silicone-15"] },
   { id: "kit-visitante", nome: "Kit Visitante de Obra", itens: ["capacete", "oculos-sobrepor", "colete"] },
   { id: "kit-soldador",  nome: "Kit Soldador",          itens: ["mascara-solda", "luva-raspa", "avental-raspa", "perneira-raspa", "botina-pvc", "oculos-aguia"] },
   { id: "kit-carga",     nome: "Kit Carga e Descarga",  itens: ["luva-vulcanizada", "botina-pvc", "colete", "capacete"] }
