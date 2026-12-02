@@ -81,7 +81,16 @@
       <div class="faixa"></div>
     </section>
 
-    <section class="secao container" aria-labelledby="cat-titulo">
+    <section class="secao container" aria-labelledby="como-titulo">
+      <h2 id="como-titulo">Como funciona o orçamento</h2>
+      <div class="passos">
+        <div class="passo"><span class="num">1</span><h3>Escolha os EPIs</h3><p>Navegue pelas categorias ou adicione um kit pronto para a função.</p></div>
+        <div class="passo"><span class="num">2</span><h3>Informe tamanhos e quantidades</h3><p>Diga quantas unidades de cada item e os dados da sua empresa.</p></div>
+        <div class="passo"><span class="num">3</span><h3>Receba no WhatsApp</h3><p>Sua lista chega pronta para a ItaEPI e você recebe o orçamento por lá.</p></div>
+      </div>
+    </section>
+
+    <section class="secao container" aria-labelledby="cat-titulo" style="padding-top:0">
       <div class="secao-topo"><h2 id="cat-titulo">Categorias</h2><a class="link-mais" href="#/produtos">Ver todos os produtos →</a></div>
       <div class="cats">
         ${CATEGORIAS.map((c) => `
@@ -98,14 +107,6 @@
       </div>
     </section>
 
-    <section class="secao container" aria-labelledby="como-titulo" style="padding-top:0">
-      <h2 id="como-titulo">Como funciona o orçamento</h2>
-      <div class="passos">
-        <div class="passo"><span class="num">1</span><h3>Escolha os EPIs</h3><p>Navegue pelas categorias ou adicione um kit pronto para a função.</p></div>
-        <div class="passo"><span class="num">2</span><h3>Informe tamanhos e quantidades</h3><p>Diga quantas unidades de cada item e os dados da sua empresa.</p></div>
-        <div class="passo"><span class="num">3</span><h3>Receba no WhatsApp</h3><p>Sua lista chega pronta para a ItaEPI e você recebe o orçamento por lá.</p></div>
-      </div>
-    </section>
 
     <section id="kits" class="secao container" aria-labelledby="kits-titulo" style="padding-top:0">
       <div class="secao-topo"><h2 id="kits-titulo">Kits por função</h2></div>
