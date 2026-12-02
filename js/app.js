@@ -389,6 +389,7 @@
   function rotear() {
     if (limparAoSair) { limparAoSair(); limparAoSair = null; }
     $("#aviso").classList.remove("on");
+    $("#menu").classList.remove("aberto"); $("#btn-menu").setAttribute("aria-expanded", "false");
     const [caminho, consulta] = (location.hash.slice(1) || "/").split("?");
     const params = new URLSearchParams(consulta || "");
     const rota = caminho.replace(/^\//, "");
@@ -421,6 +422,14 @@
   $("#rod-ml").href = LOJA.mercadolivre;
   $("#rod-insta").href = "https://instagram.com/" + LOJA.instagram; $("#rod-insta").textContent = "Instagram @" + LOJA.instagram;
   $("#ano").textContent = new Date().getFullYear();
+
+  // Menu do celular
+  const btnMenu = $("#btn-menu"), menu = $("#menu");
+  btnMenu.addEventListener("click", () => {
+    const aberto = menu.classList.toggle("aberto");
+    btnMenu.setAttribute("aria-expanded", aberto);
+  });
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) { menu.classList.remove("aberto"); btnMenu.setAttribute("aria-expanded", "false"); } });
 
   window.addEventListener("hashchange", rotear);
   $("#contador").textContent = carrinho.reduce((s, i) => s + i.qtd, 0);
