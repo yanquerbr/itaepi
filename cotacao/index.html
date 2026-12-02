@@ -4,209 +4,233 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Gerar cotação – ItaEPI</title>
+<title>Cotações – ItaEPI</title>
 <link rel="icon" href="../img/logo.webp">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=202612021512">
+<link rel="stylesheet" href="../css/style.css?v=202612021626">
 <style>
-  .cot{max-width:900px;margin:0 auto;padding:24px 20px 56px}
-  .cot h1{font-size:44px;font-weight:900;margin:8px 0 6px}
-  .cot textarea{width:100%;min-height:190px;font-size:15px}
+  .cot{max-width:960px;margin:0 auto;padding:20px 20px 56px}
+  .cot h1{font-size:42px;font-weight:900;margin:8px 0 6px}
+  .abas{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .abas button{border:1.5px solid var(--linha);background:var(--branco);padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+  .abas button[aria-pressed="true"]{background:var(--preto);border-color:var(--preto);color:var(--amarelo)}
+  .abas .n{background:#B3261E;color:#fff;border-radius:999px;padding:0 7px;margin-left:6px;font-size:13px}
+  .ped{background:var(--branco);border:1px solid var(--linha);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .ped.novo{border-left:6px solid var(--amarelo)}
+  .ped-topo{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:14px 16px;cursor:pointer}
+  .ped-topo strong{font-size:18px}
+  .ped-topo small{color:var(--cinza);display:block;margin-top:2px}
+  .selo-st{font-size:12px;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .st-pendente{background:#FFF4CC;color:#7A5B00}.st-respondido{background:#E3ECFF;color:#0B2E9E}.st-fechado{background:#DFF5E6;color:#14693A}.st-perdido{background:#F1F1F1;color:#666}
+  .ped-corpo{display:none;padding:0 16px 16px;border-top:1px solid var(--claro)}
+  .ped.aberto .ped-corpo{display:block}
+  .ped ul{margin:12px 0;padding-left:20px} .ped li{margin:3px 0}
+  .acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .acoes select{padding:10px;border:1.5px solid var(--linha);border-radius:10px;font-weight:600}
+  .btn-sec{background:var(--branco);border:1.5px solid var(--linha);border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
   .tabela{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
   .tabela th,.tabela td{border:1px solid var(--linha);padding:7px 9px;text-align:left}
-  .tabela th{background:var(--amarelo)}
-  .tabela td.n{text-align:center;width:70px}
+  .tabela th{background:var(--amarelo)} .tabela td.n{text-align:center;width:70px}
   .tabela input{width:100%;border:0;font:inherit;background:transparent}
-  .linha-botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .alerta{background:#FFF4CC;border:1px solid var(--amarelo);border-radius:10px;padding:10px 14px;margin-top:12px}
+  .alerta{background:#FFF4CC;border:1px solid var(--amarelo);border-radius:10px;padding:10px 14px;margin:12px 0}
+  .login{max-width:420px;margin:30px auto}
+  details.manual{margin-top:28px} details.manual summary{cursor:pointer;font-weight:700;color:var(--azul)}
+  textarea.campo{min-height:160px}
 </style>
 </head>
 <body>
-<header class="topo"><div class="container topo-linha"><a href="../" class="marca"><img src="../img/logo.webp" alt="" width="44" height="44"><span>ITAEPI</span></a><span style="margin-left:auto;font-weight:700;color:var(--cinza)">Ferramenta interna</span></div><div class="faixa"></div></header>
+<header class="topo"><div class="container topo-linha"><a href="../" class="marca"><img src="../img/logo.webp" alt="" width="40" height="40"><span>ITAEPI</span></a>
+  <button type="button" class="btn-sec" id="sair" hidden style="margin-left:auto">Sair</button></div><div class="faixa"></div></header>
 
 <main class="cot">
-  <h1>Gerar cotação</h1>
-  <p style="color:var(--cinza);margin:0 0 18px">Cole a mensagem que o cliente mandou pelo site. O Excel sai no modelo da ItaEPI com os itens somados; você só coloca os preços.</p>
+  <section id="tela-login" class="login caixa" hidden>
+    <h1 style="font-size:34px">Entrar</h1>
+    <p style="color:var(--cinza);margin-top:0">Área interna da ItaEPI.</p>
+    <form id="form-login">
+      <div class="form-campo"><label for="email">E-mail</label><input class="campo" id="email" type="email" autocomplete="username" required></div>
+      <div class="form-campo"><label for="senha">Senha</label><input class="campo" id="senha" type="password" autocomplete="current-password" required></div>
+      <button class="btn" style="width:100%">Entrar</button>
+      <div id="erro-login" class="erro" hidden></div>
+    </form>
+  </section>
 
-  <div class="caixa">
-    <div class="form-campo">
-      <label for="msg">Mensagem do WhatsApp</label>
-      <textarea class="campo" id="msg" placeholder="Cole aqui a mensagem que começa com NOVO ORÇAMENTO – SITE ITAEPI"></textarea>
-    </div>
-    <div class="form-campo">
-      <label for="cliente">Cliente (aparece na faixa azul do Excel)</label>
-      <input class="campo" id="cliente" placeholder="Ex.: Construtora Silva – CNPJ 12.345.678/0001-00">
-    </div>
-    <div id="area"></div>
-  </div>
+  <section id="tela-painel" hidden>
+    <h1>Cotações</h1>
+    <div class="abas" id="abas"></div>
+    <div id="lista"><p style="color:var(--cinza)">Carregando…</p></div>
+
+    <details class="manual">
+      <summary>Gerar cotação colando uma mensagem (pedido que não veio pelo site)</summary>
+      <div class="caixa" style="margin-top:12px">
+        <div class="form-campo"><label for="msg">Mensagem</label><textarea class="campo" id="msg" placeholder="Cole aqui a mensagem do WhatsApp"></textarea></div>
+        <div class="form-campo"><label for="cliente">Cliente (faixa azul do Excel)</label><input class="campo" id="cliente"></div>
+        <div id="area"></div>
+      </div>
+    </details>
+  </section>
 </main>
 
 <script src="jszip.min.js"></script>
-<script src="../js/produtos.js?v=202612021512"></script>
+<script src="../js/produtos.js?v=202612021626"></script>
+<script src="excel.js?v=202612021626"></script>
 <script>
 (function () {
   "use strict";
-  const $ = (s) => document.querySelector(s);
-  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const MAX_LINHAS = 20;
-  let itens = [];
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const URL_SB = LOJA.supabaseUrl, CHAVE = LOJA.supabaseKey;
+  const STATUS = { pendente: "Pendentes", respondido: "Respondidos", fechado: "Fechados", perdido: "Perdidos" };
+  let sessao = null, pedidos = [], filtro = "pendente";
 
-  const porNome = {};
-  PRODUTOS.forEach((p) => { porNome[p.nome.toUpperCase()] = p; });
+  /* ---------- Login ---------- */
+  const lerSessao = () => { try { return JSON.parse(localStorage.getItem("itaepi_sessao")); } catch (e) { return null; } };
+  const gravarSessao = (s) => { sessao = s; try { s ? localStorage.setItem("itaepi_sessao", JSON.stringify(s)) : localStorage.removeItem("itaepi_sessao"); } catch (e) {} };
 
-  function ler(texto) {
-    const grupos = new Map();
-    let empresa = "", cnpj = "", contato = "";
-    texto.split(/\r?\n/).forEach((linha) => {
-      const l = linha.trim();
-      let m;
-      if ((m = l.match(/^Empresa:\s*(.+?)(?:\s*\(CNPJ\s*([^)]+)\))?$/i))) { empresa = m[1]; if (m[2]) cnpj = m[2]; return; }
-      if ((m = l.match(/^CNPJ:\s*(.+)$/i))) { cnpj = m[1]; return; }
-      if ((m = l.match(/^Contato:\s*(.+)$/i))) { contato = m[1].split(/\s+[–-]\s+/)[0]; return; }
-      m = l.match(/^[•·*\-]?\s*(\d+)\s*x\s+(.+)$/i);
-      if (!m) return;
-      const qtd = parseInt(m[1], 10);
-      const partes = m[2].split(/\s+[–-]\s+/);
-      const nome = partes[0].trim();
-      let ca = "";
-      partes.slice(1).forEach((p) => { const c = p.match(/^CA\s*([\d.]+)/i); if (c) ca = c[1]; });
-      const prod = porNome[nome.toUpperCase()];
-      if (!ca && prod && prod.ca) ca = prod.ca;
-      const unid = prod && (prod.cat === "calcados" || prod.cat === "luvas") ? "PAR" : (prod ? "UN" : "UN");
-      const desc = nome.toUpperCase() + (ca ? " - CA " + ca : "");
-      const g = grupos.get(desc);
-      if (g) g.qtd += qtd; else grupos.set(desc, { desc, unid, qtd });
-    });
-    itens = [...grupos.values()];
-    const hoje = new Date().toLocaleDateString("pt-BR");
-    const quem = empresa || contato;
-    if (quem || cnpj) $("#cliente").value = "CLIENTE: " + [quem, cnpj ? "CNPJ " + cnpj : ""].filter(Boolean).join(" – ") + "   ·   " + hoje;
-    desenhar();
+  async function auth(tipo, corpo) {
+    const r = await fetch(`${URL_SB}/auth/v1/token?grant_type=${tipo}`, { method: "POST", headers: { apikey: CHAVE, "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error_description || d.msg || "Falha no login");
+    return { access: d.access_token, refresh: d.refresh_token, expira: Date.now() + (d.expires_in - 60) * 1000 };
+  }
+  async function token() {
+    if (!sessao) throw new Error("sem sessão");
+    if (Date.now() > sessao.expira) gravarSessao(await auth("refresh_token", { refresh_token: sessao.refresh }));
+    return sessao.access;
+  }
+  async function api(caminho, opcoes = {}) {
+    let tk;
+    try { tk = await token(); } catch (e) { gravarSessao(null); mostrar(); throw new Error("Entre de novo"); }
+    const r = await fetch(`${URL_SB}/rest/v1/${caminho}`, { ...opcoes, headers: { apikey: CHAVE, Authorization: "Bearer " + tk, "Content-Type": "application/json", ...(opcoes.headers || {}) } });
+    if (r.status === 401) { gravarSessao(null); mostrar(); throw new Error("Sessão expirada"); }
+    if (!r.ok) throw new Error((await r.text()).slice(0, 200));
+    return r.status === 204 ? null : r.json();
+  }
+
+  $("#form-login").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const erro = $("#erro-login"); erro.hidden = true;
+    try { gravarSessao(await auth("password", { email: $("#email").value.trim(), password: $("#senha").value })); $("#senha").value = ""; mostrar(); }
+    catch (err) { erro.textContent = "E-mail ou senha incorretos."; erro.hidden = false; }
+  });
+  $("#sair").addEventListener("click", () => { gravarSessao(null); mostrar(); });
+
+  function mostrar() {
+    const logado = !!sessao;
+    $("#tela-login").hidden = logado; $("#tela-painel").hidden = !logado; $("#sair").hidden = !logado;
+    if (logado) carregar();
+  }
+
+  /* ---------- Lista de pedidos ---------- */
+  async function carregar() {
+    try { pedidos = await api("pedidos?select=*&order=criado_em.desc&limit=300"); desenhar(); }
+    catch (e) { $("#lista").innerHTML = `<div class="alerta">Não consegui carregar os pedidos (${esc(e.message)}). Atualize a página.</div>`; }
   }
 
   function desenhar() {
-    if (!itens.length) {
-      $("#area").innerHTML = $("#msg").value.trim() ? '<div class="alerta">Não achei itens nessa mensagem. Confira se colou a mensagem inteira (as linhas começam com "• 3x …").</div>' : "";
-      return;
-    }
-    const total = itens.reduce((s, i) => s + i.qtd, 0);
-    $("#area").innerHTML = `
-      <p style="font-weight:700;margin:4px 0 0">${itens.length} linha${itens.length > 1 ? "s" : ""} · ${total} unidades (dá para corrigir antes de baixar)</p>
-      <table class="tabela">
-        <thead><tr><th>Descrição</th><th class="n">Unid.</th><th class="n">Quant.</th></tr></thead>
-        <tbody>${itens.map((i, n) => `<tr>
-          <td><input data-n="${n}" data-k="desc" value="${esc(i.desc)}" aria-label="Descrição"></td>
-          <td class="n"><input data-n="${n}" data-k="unid" value="${esc(i.unid)}" aria-label="Unidade" style="text-align:center"></td>
-          <td class="n"><input data-n="${n}" data-k="qtd" value="${i.qtd}" inputmode="numeric" aria-label="Quantidade" style="text-align:center"></td>
-        </tr>`).join("")}</tbody>
-      </table>
-      ${itens.length > MAX_LINHAS ? `<p style="color:var(--cinza);font-size:14px;margin:8px 0 0">O modelo tem ${MAX_LINHAS} linhas; vou criar mais ${itens.length - MAX_LINHAS} no Excel automaticamente.</p>` : ""}
-      <div class="linha-botoes"><button type="button" class="btn" id="baixar">Baixar cotação em Excel</button></div>`;
-    $("#baixar").addEventListener("click", baixar);
+    const cont = (st) => pedidos.filter((p) => p.status === st).length;
+    $("#abas").innerHTML = Object.entries(STATUS).map(([k, v]) =>
+      `<button type="button" data-f="${k}" aria-pressed="${filtro === k}">${v}${k === "pendente" && cont(k) ? `<span class="n">${cont(k)}</span>` : ` · ${cont(k)}`}</button>`).join("") +
+      `<button type="button" data-f="todos" aria-pressed="${filtro === "todos"}">Todos · ${pedidos.length}</button>`;
+    const lista = pedidos.filter((p) => filtro === "todos" || p.status === filtro);
+    $("#lista").innerHTML = lista.length ? lista.map(cartao).join("") : `<div class="vazio">Nenhum pedido aqui.</div>`;
   }
 
-  document.addEventListener("input", (e) => {
-    const t = e.target;
-    if (t.id === "msg") { ler(t.value); return; }
-    if (t.dataset.n !== undefined) {
-      const i = itens[+t.dataset.n];
-      i[t.dataset.k] = t.dataset.k === "qtd" ? (parseInt(t.value, 10) || 0) : t.value;
+  const dataBR = (d) => new Date(d).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  function cartao(p) {
+    const itens = p.itens || [];
+    const total = itens.reduce((s, i) => s + (i.qtd || 0), 0);
+    return `<article class="ped ${p.status === "pendente" ? "novo" : ""}" data-id="${p.id}">
+      <div class="ped-topo" data-abrir>
+        <div><strong>${esc(p.empresa || p.nome)}</strong>
+          <small>${esc([p.empresa ? p.nome : "", [p.cidade, p.uf].filter(Boolean).join("/"), p.receber].filter(Boolean).join(" · "))}</small>
+          <small>${dataBR(p.criado_em)} · ${itens.length} produto${itens.length !== 1 ? "s" : ""} · ${total} unidades</small></div>
+        <span class="selo-st st-${esc(p.status)}">${esc(p.status)}</span>
+      </div>
+      <div class="ped-corpo">
+        ${p.cnpj ? `<p style="margin:12px 0 0"><b>CNPJ:</b> ${esc(p.cnpj)}</p>` : ""}
+        <ul>${itens.map((i) => `<li>${esc(i.qtd)}x ${esc(i.nome)}${i.opcao ? " – " + esc(i.opcao) : ""}${i.ca ? " – CA " + esc(i.ca) : ""}${i.kit ? ` <small style="color:var(--azul)">(${esc(i.kit)})</small>` : ""}</li>`).join("")}</ul>
+        ${p.obs ? `<p><b>Obs. do cliente:</b> ${esc(p.obs)}</p>` : ""}
+        <div class="form-campo"><label>Anotação interna</label><textarea class="campo" data-anot rows="2" style="min-height:0" placeholder="Ex.: mandei cotação dia 05, aguardando">${esc(p.anotacao || "")}</textarea></div>
+        <div class="acoes">
+          <button type="button" class="btn" data-excel>Baixar cotação em Excel</button>
+          <select data-status aria-label="Situação">${Object.keys(STATUS).map((k) => `<option value="${k}"${p.status === k ? " selected" : ""}>${k[0].toUpperCase() + k.slice(1)}</option>`).join("")}</select>
+          <button type="button" class="btn-sec" data-copiar>Copiar mensagem</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  const clienteDe = (p) => "CLIENTE: " + [p.empresa || p.nome, p.cnpj ? "CNPJ " + p.cnpj : ""].filter(Boolean).join(" – ") + "   ·   " + new Date(p.criado_em).toLocaleDateString("pt-BR");
+
+  $("#tela-painel").addEventListener("click", async (e) => {
+    const f = e.target.closest("[data-f]");
+    if (f) { filtro = f.dataset.f; desenhar(); return; }
+    const card = e.target.closest(".ped"); if (!card) return;
+    const p = pedidos.find((x) => String(x.id) === card.dataset.id);
+    if (e.target.closest("[data-abrir]")) { card.classList.toggle("aberto"); return; }
+    if (e.target.closest("[data-excel]")) {
+      const b = e.target.closest("[data-excel]"); b.disabled = true; b.textContent = "Gerando…";
+      try { await gerarExcel(agruparItens(p.itens || []), clienteDe(p)); b.textContent = "✓ Baixado"; }
+      catch (err) { b.textContent = "Erro – tente de novo"; }
+      b.disabled = false; return;
+    }
+    if (e.target.closest("[data-copiar]")) {
+      try { await navigator.clipboard.writeText(p.mensagem || ""); e.target.textContent = "✓ Copiada"; } catch (err) {}
     }
   });
 
-  const xesc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const celTexto = (ref, s, t) => `<c r="${ref}" s="${s}" t="inlineStr"><is><t>${xesc(t)}</t></is></c>`;
-  const celNum = (ref, s, v) => `<c r="${ref}" s="${s}"><v>${v}</v></c>`;
-  const celVazia = (ref, s) => `<c r="${ref}" s="${s}"/>`;
-
-  async function baixar() {
-    const btn = $("#baixar");
-    btn.disabled = true; btn.textContent = "Gerando…";
+  $("#tela-painel").addEventListener("change", async (e) => {
+    const card = e.target.closest(".ped"); if (!card) return;
+    const p = pedidos.find((x) => String(x.id) === card.dataset.id);
+    const mudanca = e.target.matches("[data-status]") ? { status: e.target.value } : e.target.matches("[data-anot]") ? { anotacao: e.target.value.slice(0, 2000) || null } : null;
+    if (!mudanca) return;
     try {
-      const resp = await fetch("modelo-cotacao.xlsx", { cache: "no-store" });
-      const zip = await JSZip.loadAsync(await resp.arrayBuffer());
-      let s = await zip.file("xl/worksheets/sheet1.xml").async("string");
-      const lista = itens.filter((i) => i.desc.trim() && i.qtd > 0);
+      await api(`pedidos?id=eq.${encodeURIComponent(p.id)}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify(mudanca) });
+      Object.assign(p, mudanca);
+      if (mudanca.status) desenhar();
+    } catch (err) { alertar("Não consegui salvar: " + err.message); }
+  });
+  function alertar(t) { const d = document.createElement("div"); d.className = "alerta"; d.textContent = t; $("#lista").prepend(d); setTimeout(() => d.remove(), 5000); }
 
-      // Faixa azul (linha 3): cliente e data
-      const cliente = $("#cliente").value.trim();
-      if (cliente) s = s.replace(/<c r="A3" s="(\d+)"\/>/, (m, st) => celTexto("A3", st, cliente));
-
-      // Linhas 5 a 24
-      for (let r = 5; r <= 24; r++) {
-        s = s.replace(new RegExp(`(<row r="${r}"[^>]*>)([\\s\\S]*?)(</row>)`), (m, ini, corpo, fim) => {
-          const st = {};
-          "ABCDE".split("").forEach((c) => { const x = corpo.match(new RegExp(`<c r="${c}${r}" s="(\\d+)"`)); st[c] = x ? x[1] : "0"; });
-          const fm = corpo.match(new RegExp(`<c r="F${r}"[\\s\\S]*?</c>`));
-          const fcel = fm ? fm[0].replace(/<v>[^<]*<\/v>/, "") : "";
-          const resto = fm ? corpo.slice(corpo.indexOf(fm[0]) + fm[0].length) : "";
-          const i = lista[r - 5];
-          const novo = celNum(`A${r}`, st.A, r - 4) + (i
-            ? celTexto(`B${r}`, st.B, i.desc) + celTexto(`C${r}`, st.C, i.unid) + celNum(`D${r}`, st.D, i.qtd) + celVazia(`E${r}`, st.E)
-            : ["B", "C", "D", "E"].map((c) => celVazia(`${c}${r}`, st[c])).join(""));
-          return ini + novo + fcel + resto + fim;
-        });
-      }
-      // Mais de 20 itens: cria linhas extras e empurra o TOTAL para baixo
-      const extra = Math.max(0, lista.length - MAX_LINHAS);
-      if (extra) {
-        const mover = (ref) => ref.replace(/([A-Z]+)(\d+)/g, (m, c, n) => (+n >= 25 ? c + (+n + extra) : m));
-        s = s.replace(/<row r="(\d+)"([^>]*)>([\s\S]*?)<\/row>/g, (m, n, at, corpo) => {
-          if (+n < 25) return m;
-          corpo = corpo.replace(/ r="([A-Z]+\d+)"/g, (x, ref) => ` r="${mover(ref)}"`);
-          return `<row r="${+n + extra}"${at}>${corpo}</row>`;
-        });
-        const modelo = s.match(/<row r="24"([^>]*)>([\s\S]*?)<\/row>/);
-        const st = {};
-        "ABCDEF".split("").forEach((c) => { const x = modelo[2].match(new RegExp(`<c r="${c}24" s="(\\d+)"`)); st[c] = x ? x[1] : "0"; });
-        let novas = "";
-        for (let k = 0; k < extra; k++) {
-          const r = 25 + k, i = lista[MAX_LINHAS + k];
-          novas += `<row r="${r}"${modelo[1]}>` + celNum(`A${r}`, st.A, r - 4) + celTexto(`B${r}`, st.B, i.desc) + celTexto(`C${r}`, st.C, i.unid) +
-            celNum(`D${r}`, st.D, i.qtd) + celVazia(`E${r}`, st.E) + `<c r="F${r}" s="${st.F}"><f>D${r}*E${r}</f></c></row>`;
-        }
-        s = s.replace(/(<row r="24"[\s\S]*?<\/row>)/, "$1" + novas);
-        s = s.replace(/SUM\(F5:F24\)/, `SUM(F5:F${24 + extra})`);
-        s = s.replace(/<mergeCell ref="([A-Z]+\d+):([A-Z]+\d+)"\/>/g, (m, a, b) => `<mergeCell ref="${mover(a)}:${mover(b)}"/>`);
-        s = s.replace(/<dimension ref="([A-Z]+\d+):([A-Z]+)(\d+)"\/>/, (m, a, c, n) => `<dimension ref="${a}:${c}${+n + extra}"/>`);
-      }
-      s = s.replace(/(<c r="F\d+"[^>]*>(?:(?!<\/c>)[\s\S])*?SUM\(F5[\s\S]*?)<v>[^<]*<\/v>/, "$1");
-
-      // Remove a cadeia de cálculo antiga (o Excel recria sozinho)
-      if (zip.file("xl/calcChain.xml")) {
-        zip.remove("xl/calcChain.xml");
-        let rel = await zip.file("xl/_rels/workbook.xml.rels").async("string");
-        zip.file("xl/_rels/workbook.xml.rels", rel.replace(/<Relationship[^>]*calcChain[^>]*\/>/, ""));
-        let ct = await zip.file("[Content_Types].xml").async("string");
-        zip.file("[Content_Types].xml", ct.replace(/<Override[^>]*calcChain[^>]*\/>/, ""));
-      }
-      zip.file("xl/worksheets/sheet1.xml", s);
-
-      let wb = await zip.file("xl/workbook.xml").async("string");
-      wb = wb.replace(/<calcPr([^>]*?)\/>/, (m, a) => a.includes("fullCalcOnLoad") ? m : `<calcPr${a} fullCalcOnLoad="1"/>`);
-      zip.file("xl/workbook.xml", wb);
-
-      const blob = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", compression: "DEFLATE" });
-      const nome = (cliente.replace(/^CLIENTE:\s*/i, "").split(/\s+[–·-]\s+/)[0] || "cliente").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w]+/g, "_").slice(0, 40);
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `COTACAO_ITAEPI_${nome}_${new Date().toISOString().slice(0, 10)}.xlsx`;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      btn.textContent = "✓ Baixado! Baixar de novo";
-    } catch (e) {
-      alertaErro(e);
-      btn.textContent = "Baixar cotação em Excel";
-    }
-    btn.disabled = false;
+  /* ---------- Modo manual (colar mensagem) ---------- */
+  let itensManual = [];
+  const porNome = {}; PRODUTOS.forEach((p) => { porNome[p.nome.toUpperCase()] = p; });
+  function lerMensagem(texto) {
+    let empresa = "", cnpj = "", contato = "";
+    const brutos = [];
+    texto.split(/\r?\n/).forEach((linha) => {
+      const l = linha.trim(); let m;
+      if ((m = l.match(/^Empresa:\s*(.+?)(?:\s*\(CNPJ\s*([^)]+)\))?$/i))) { empresa = m[1]; if (m[2]) cnpj = m[2]; return; }
+      if ((m = l.match(/^CNPJ:\s*(.+)$/i))) { cnpj = m[1]; return; }
+      if ((m = l.match(/^Contato:\s*(.+)$/i))) { contato = m[1].split(/\s+[–-]\s+/)[0]; return; }
+      m = l.match(/^[•·*\-]?\s*(\d+)\s*x\s+(.+)$/i); if (!m) return;
+      const partes = m[2].split(/\s+[–-]\s+/), nome = partes[0].trim();
+      let ca = ""; partes.slice(1).forEach((x) => { const c = x.match(/^CA\s*([\d.]+)/i); if (c) ca = c[1]; });
+      const prod = porNome[nome.toUpperCase()];
+      brutos.push({ nome, ca: ca || (prod && prod.ca) || "", cat: prod ? prod.cat : "", qtd: parseInt(m[1], 10) });
+    });
+    itensManual = agruparItens(brutos);
+    const quem = empresa || contato;
+    if (quem || cnpj) $("#cliente").value = "CLIENTE: " + [quem, cnpj ? "CNPJ " + cnpj : ""].filter(Boolean).join(" – ") + "   ·   " + new Date().toLocaleDateString("pt-BR");
+    desenharManual();
   }
-
-  function alertaErro(e) {
-    const d = document.createElement("div");
-    d.className = "alerta";
-    d.textContent = "Não consegui gerar o arquivo (" + e.message + "). Atualize a página e tente de novo.";
-    $("#area").appendChild(d);
+  function desenharManual() {
+    if (!itensManual.length) { $("#area").innerHTML = $("#msg").value.trim() ? '<div class="alerta">Não achei itens nessa mensagem.</div>' : ""; return; }
+    $("#area").innerHTML = `<table class="tabela"><thead><tr><th>Descrição</th><th class="n">Unid.</th><th class="n">Quant.</th></tr></thead><tbody>${itensManual.map((i, n) => `<tr>
+      <td><input data-n="${n}" data-k="desc" value="${esc(i.desc)}"></td><td class="n"><input data-n="${n}" data-k="unid" value="${esc(i.unid)}" style="text-align:center"></td>
+      <td class="n"><input data-n="${n}" data-k="qtd" value="${i.qtd}" inputmode="numeric" style="text-align:center"></td></tr>`).join("")}</tbody></table>
+      <div class="acoes"><button type="button" class="btn" id="baixar-manual">Baixar cotação em Excel</button></div>`;
+    $("#baixar-manual").addEventListener("click", async (e) => {
+      e.target.disabled = true; e.target.textContent = "Gerando…";
+      try { await gerarExcel(itensManual, $("#cliente").value); e.target.textContent = "✓ Baixado"; } catch (err) { e.target.textContent = "Erro – tente de novo"; }
+      e.target.disabled = false;
+    });
   }
+  $("#msg").addEventListener("input", (e) => lerMensagem(e.target.value));
+  $("#area").addEventListener("input", (e) => { const t = e.target; if (t.dataset.n === undefined) return; const i = itensManual[+t.dataset.n]; i[t.dataset.k] = t.dataset.k === "qtd" ? (parseInt(t.value, 10) || 0) : t.value; });
+
+  gravarSessao(lerSessao());
+  mostrar();
 })();
 </script>
 </body>

@@ -88,6 +88,9 @@ const LOJA = {
   email: "itaepi@hotmail.com",
   instagram: "itaepi_",
   mercadolivre: "https://lista.mercadolivre.com.br/_CustId_3666438530",
+  // Banco de dados (Supabase). A chave abaixo é pública de propósito; NUNCA coloque aqui a chave "secret".
+  supabaseUrl: "https://qxkbwjtiurutldbcvakx.supabase.co",
+  supabaseKey: "sb_publishable_eQ_2DO_hzIFywUf2UyLJgg_K-BeDHQT",
   endereco: "Rua Joaquim Tavares, 29 – Vila Tavares, Itaúna – MG",
   referencia: "Em frente ao Posto Padre Eustáquio"
 };

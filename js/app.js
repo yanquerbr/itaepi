@@ -243,6 +243,27 @@
     return linhas.join("\n").replace(/\n{3,}/g, "\n\n");
   }
 
+  // Guarda o pedido no banco (se falhar, o WhatsApp continua funcionando normalmente)
+  function salvarPedido(mensagem) {
+    if (!LOJA.supabaseUrl || !LOJA.supabaseKey) return;
+    const itens = carrinho.map((i) => {
+      const p = prodPorId[i.id] || {};
+      return { id: i.id, nome: p.nome || i.id, cat: p.cat || "", ca: p.ca || "", opcao: descOpcao(p, i.opcao), qtd: i.qtd, kit: i.kit || "" };
+    }).slice(0, 200);
+    const corpo = {
+      nome: (dados.nome || "").slice(0, 120), empresa: (dados.empresa || "").slice(0, 160) || null, cnpj: (dados.cnpj || "").slice(0, 20) || null,
+      cidade: (dados.cidade || "").slice(0, 80) || null, uf: (dados.uf || "").slice(0, 2) || null, receber: (dados.receber || "").slice(0, 30) || null,
+      obs: (dados.obs || "").slice(0, 1000) || null, itens, mensagem: mensagem.slice(0, 12000)
+    };
+    try {
+      fetch(LOJA.supabaseUrl + "/rest/v1/pedidos", {
+        method: "POST", keepalive: true,
+        headers: { apikey: LOJA.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify(corpo)
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
   function paginaOrcamento() {
     if (!carrinho.length) {
       app.innerHTML = `
@@ -347,7 +368,9 @@
         if (vazio && !primeiro) primeiro = c;
       });
       if (primeiro) { primeiro.focus(); return; }
-      const url = linkWhats(montarMensagem());
+      const mensagem = montarMensagem();
+      salvarPedido(mensagem);
+      const url = linkWhats(mensagem);
       const janela = window.open(url, "_blank", "noopener");
       if (!janela) location.href = url;
     });
@@ -377,7 +400,7 @@
     <div class="container texto">
       <p class="migalha"><a href="#/">Início</a> › Política de privacidade</p>
       <h1>Política de privacidade</h1>
-      <p>Os dados que você preenche no orçamento (nome, empresa, CNPJ, cidade e observações) ficam guardados apenas no seu navegador, para você não precisar digitar de novo, e são enviados para a ItaEPI somente quando você clica em "Enviar orçamento pelo WhatsApp".</p>
+      <p>Os dados que você preenche no orçamento (nome, empresa, CNPJ, cidade e observações) ficam salvos no seu navegador, para você não precisar digitar de novo. Quando você clica em "Enviar orçamento pelo WhatsApp", eles são enviados para a ItaEPI pelo WhatsApp e também guardados em um sistema protegido da loja, que só a ItaEPI acessa, para organizarmos as cotações.</p>
       <p>Usamos essas informações só para responder o seu orçamento e emitir a nota fiscal, se você fechar a compra. Não vendemos nem compartilhamos seus dados com terceiros.</p>
       <p>Para pedir a exclusão dos seus dados, fale com a gente pelo WhatsApp ${esc(LOJA.whatsappTexto)} ou pelo e-mail ${esc(LOJA.email)}.</p>
       <p><a class="btn" href="#/">Voltar ao início</a></p>
