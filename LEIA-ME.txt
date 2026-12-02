@@ -1,0 +1,15 @@
+SITE ITAEPI – VITRINE (versão de teste)
+
+O que tem aqui:
+- index.html  -> o site
+- css/        -> o visual
+- js/produtos.js -> PRODUTOS, KITS e dados da loja (é o único que você edita)
+- js/app.js   -> o funcionamento (não precisa mexer)
+- img/        -> fotos
+
+Para trocar ou incluir produto: abra js/produtos.js no Bloco de Notas,
+copie uma linha de produto, mude o que precisar e salve.
+Foto nova: coloque o arquivo na pasta img e escreva o nome dele em  foto: "nome.webp".
+
+Para publicar no GitHub: suba TUDO o que está nesta pasta (não a pasta em si),
+de forma que o index.html fique na raiz do repositório.
