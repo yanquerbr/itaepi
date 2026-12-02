@@ -62,6 +62,7 @@ const LOJA = {
   whatsappTexto: "(37) 99803-8124",
   email: "itaepi@hotmail.com",
   instagram: "itaepi_",
+  mercadolivre: "https://lista.mercadolivre.com.br/_CustId_3666438530",
   endereco: "Rua Joaquim Tavares, 29 – Vila Tavares, Itaúna – MG",
   referencia: "Em frente ao Posto Padre Eustáquio"
 };

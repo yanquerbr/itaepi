@@ -74,6 +74,7 @@
             <a class="btn" href="#/produtos">Montar orçamento</a>
             <a class="btn btn-borda" href="${linkWhats()}" target="_blank" rel="noopener">Falar no WhatsApp</a>
           </div>
+          <a class="link-ml" href="${LOJA.mercadolivre}" target="_blank" rel="noopener">Quer só 1 unidade? <b>Compre no Mercado Livre →</b></a>
           <div class="hero-checks"><span>✓ Nota fiscal</span><span>✓ Faturado para empresas</span><span>✓ Retirada na loja</span></div>
         </div>
         <div class="hero-mascote"><img src="img/mascote.webp" alt="Mascote da ItaEPI fazendo joinha" width="300" height="547"></div>
@@ -168,6 +169,7 @@
         <button type="button" data-f="todos">Todos</button>
         ${CATEGORIAS.map((c) => { const n = PRODUTOS.filter((p) => p.cat === c.id).length; return `<button type="button" data-f="${c.id}">${esc(c.nome)}${n > 1 ? " · " + n : ""}</button>`; }).join("")}
       </div>
+      <a class="faixa-ml" href="${LOJA.mercadolivre}" target="_blank" rel="noopener"><span>Quer só 1 unidade? Compre direto na nossa loja do Mercado Livre</span><b>Ir para o Mercado Livre →</b></a>
       <p class="contagem" id="contagem"></p>
       <div class="grade-prod" id="grade"></div>
       <div class="chamada">
@@ -414,6 +416,7 @@
   // Rodapé
   $("#rod-whats").href = linkWhats(); $("#rod-whats").target = "_blank"; $("#rod-whats").textContent = "WhatsApp " + LOJA.whatsappTexto;
   $("#rod-email").href = "mailto:" + LOJA.email; $("#rod-email").textContent = LOJA.email;
+  $("#rod-ml").href = LOJA.mercadolivre;
   $("#rod-insta").href = "https://instagram.com/" + LOJA.instagram; $("#rod-insta").textContent = "Instagram @" + LOJA.instagram;
   $("#ano").textContent = new Date().getFullYear();
 
