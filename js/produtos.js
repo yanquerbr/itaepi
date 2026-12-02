@@ -2,7 +2,7 @@
 //  PRODUTOS E KITS DA ITAEPI
 //  Para mudar o catálogo, edite só este arquivo (Bloco de Notas).
 //  - foto: nome do arquivo na pasta img (deixe "" se ainda não tem foto)
-//  - opcoes: "tamanho", "numero", "cor" ou "" (sem opção)
+//  - opcoes: "tamanho", "numero", "cor", "corCapacete" ou "" (sem opção)
 //  - ca: número do CA (deixe "" se ainda não tem)
 // ============================================================
 
@@ -46,7 +46,7 @@ const PRODUTOS = [
   { id: "oculos-sobrepor", cat: "oculos", nome: "Óculos de Sobrepor", desc: "Usa por cima dos óculos de grau.",           foto: "oculos-sobrepor.webp", opcoes: "" },
 
   // ---------- CABEÇA, OUVIDO E VISIBILIDADE ----------
-  { id: "capacete", cat: "capacetes",    nome: "Capacete de Segurança", desc: "Protege a cabeça contra quedas de objetos e batidas.",       foto: "capacete.webp", opcoes: "" },
+  { id: "capacete", cat: "capacetes",    nome: "Capacete de Segurança", desc: "Protege a cabeça contra quedas de objetos e batidas. Várias cores.", foto: "capacete.webp", opcoes: "corCapacete" },
   { id: "protetor", cat: "auditiva",     nome: "Protetor Auricular",    desc: "Reduz o ruído de máquinas e ferramentas.",                   foto: "",              opcoes: "" },
   { id: "colete",   cat: "visibilidade", nome: "Colete Refletivo",      desc: "Deixa o trabalhador visível perto de máquinas e veículos.", foto: "colete.webp",   opcoes: "" },
 
@@ -73,6 +73,7 @@ const KITS = [
 const OPCOES = {
   tamanho: { rotulo: "Tamanho",       valores: ["P", "M", "G", "XG"], padrao: "G" },
   numero:  { rotulo: "Numeração",     valores: ["35","36","37","38","39","40","41","42","43","44","45"], padrao: "41" },
+  corCapacete: { rotulo: "Cor do capacete", valores: ["Branco", "Amarelo", "Azul", "Vermelho", "Verde", "Laranja", "Cinza", "Preto"], padrao: "Branco" },
   cor:     { rotulo: "Cor da lente",  valores: ["Incolor", "Cinza", "Verde", "Amarelo"], padrao: "Incolor" }
 };
 
