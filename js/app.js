@@ -57,6 +57,7 @@
     if (p.opcoes === "tamanho") return "tam. " + opcao;
     if (p.opcoes === "numero") return "nº " + opcao;
     if (p.opcoes === "cor") return opcao.toLowerCase();
+    if (p.opcoes === "lente2") return "lente " + opcao.toLowerCase();
     if (p.opcoes === "corCapacete") return "cor " + opcao.toLowerCase();
     return opcao;
   }
