@@ -41,7 +41,7 @@ const PRODUTOS = [
   { id: "sapato-sem-bico",  cat: "calcados", nome: "Sapato sem Bico",                desc: "Sapato de segurança baixo, leve para o dia a dia.",                               foto: "sapato-sem-bico.webp",  opcoes: "numero", ca: "16478" },
 
   // ---------- ÓCULOS ----------
-  { id: "oculos-aguia",    cat: "oculos", nome: "Óculos Águia",       desc: "4 cores: incolor, cinza, verde e amarelo.", foto: "oculos-aguia.webp",    opcoes: "cor" },
+  { id: "oculos-aguia",    cat: "oculos", nome: "Óculos Águia",       desc: "4 cores: incolor, cinza, verde e amarelo.", foto: "oculos-aguia.webp",    opcoes: "cor", ca: "34653" },
   { id: "oculos-rj",       cat: "oculos", nome: "Óculos RJ",          desc: "Haste regulável. 4 cores: incolor, cinza, verde e amarelo.", foto: "oculos-rj.webp", opcoes: "cor", ca: "9722" },
   { id: "oculos-sobrepor", cat: "oculos", nome: "Óculos de Sobrepor", desc: "Usa por cima dos óculos de grau. Lente incolor ou escura.", foto: "oculos-sobrepor.webp", opcoes: "lente2", caPorOpcao: { "Incolor": "6942", "Escura": "35763" } },
 
