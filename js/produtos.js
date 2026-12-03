@@ -28,7 +28,7 @@ const PRODUTOS = [
   { id: "luva-latex",        cat: "luvas", nome: "Luva Látex",                desc: "Protege as mãos na limpeza e no contato com água e produtos.",       foto: "luva-latex.webp",            opcoes: "tamanho", ca: "33333" },
   { id: "luva-vulcanizada",  cat: "luvas", nome: "Luva Vulcanizada",          desc: "Pega firme para carga, descarga e materiais pesados.",               foto: "luva-vulcanizada.webp",      opcoes: "tamanho", ca: "42252" },
   { id: "luva-anticorte",    cat: "luvas", nome: "Luva Anticorte",            desc: "Proteção contra cortes no manuseio de chapas e vidros.",             foto: "luva-anticorte.webp",        opcoes: "tamanho", ca: "32036" },
-  { id: "luva-gorila",       cat: "luvas", nome: "Luva Gorila Anti-impacto",  desc: "Reforço no dorso contra pancadas e esmagamento.",                    foto: "luva-gorila.webp",           opcoes: "tamanho" },
+  { id: "luva-gorila",       cat: "luvas", nome: "Luva Gorila Anti-impacto",  desc: "Reforço no dorso contra pancadas e esmagamento.",                    foto: "luva-gorila.webp",           opcoes: "tamanho", ca: "38257" },
   { id: "luva-raspa-curta",  cat: "luvas", nome: "Luva Raspa Curta",          desc: "Couro de raspa para serviços pesados e abrasivos.",                  foto: "luva-raspa-curta.webp",      opcoes: "", ca: "12869" },
   { id: "luva-raspa",        cat: "luvas", nome: "Luva Raspa Cano Longo",     desc: "Protege mãos e antebraços do calor e das fagulhas da solda.",        foto: "luva-raspa.webp",            opcoes: "" },
   { id: "luva-alta-temp",    cat: "luvas", nome: "Luva Alta Temperatura",     desc: "Para solda e trabalhos perto de calor intenso.",                     foto: "luva-alta-temperatura.webp", opcoes: "", ca: "39333" },
