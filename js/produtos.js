@@ -14,6 +14,7 @@ const CATEGORIAS = [
   { id: "auditiva",     nome: "Proteção auditiva", resumo: "Plugs de silicone e espuma, abafador concha", foto: "plug-silicone-15db.webp" },
   { id: "visibilidade", nome: "Visibilidade",      resumo: "Colete refletivo", foto: "colete.webp" },
   { id: "solda",        nome: "Solda e raspa",     resumo: "Máscara de solda, avental, blusão e perneira de raspa", foto: "mascara-solda.webp" },
+  { id: "pele",         nome: "Cremes e pele",     resumo: "Creme protetor, protetor solar e desengraxante", foto: "creme-luvex-special.webp" },
   { id: "chuva",        nome: "Chuva",             resumo: "Capa de chuva e conjuntos impermeáveis", foto: "capa-chuva-amarela.webp" }
 ];
 
@@ -60,6 +61,12 @@ const PRODUTOS = [
   { id: "avental-raspa-manga", cat: "solda", nome: "Avental de Raspa com Manga",    desc: "Cobre também os braços para solda mais pesada.",        foto: "avental-raspa-manga.webp", opcoes: "" },
   { id: "blusao-raspa",        cat: "solda", nome: "Blusão de Raspa",               desc: "Proteção completa do tronco e dos braços.",             foto: "blusao-raspa.webp",        opcoes: "tamanho" },
   { id: "perneira-raspa",      cat: "solda", nome: "Perneira de Raspa",             desc: "Protege canelas e peito do pé das fagulhas.",           foto: "perneira-raspa.webp",      opcoes: "" },
+
+  // ---------- CREMES E PELE ----------
+  { id: "creme-luvex-special",  cat: "pele", nome: "Creme Protetor Luvex Special 200g",          desc: "Luva invisível para água, óleo e tinta. Sem silicone, grupo 3.",            foto: "creme-luvex-special.webp",        opcoes: "", ca: "51279" },
+  { id: "creme-nutriex",        cat: "pele", nome: "Creme Protetor Nutriex Luva Química 200g",   desc: "Protege a pele de água, óleo e pintura. Sem silicone, grupo 3.",           foto: "creme-nutriex-luva-quimica.webp", opcoes: "", ca: "43802" },
+  { id: "protetor-solar-luvex", cat: "pele", nome: "Protetor Solar Luvex UV FPS 30 120g",        desc: "Para quem trabalha no sol. Resistente à água, oil free.",                   foto: "protetor-solar-luvex.webp",       opcoes: "" },
+  { id: "creme-desengraxante",  cat: "pele", nome: "Creme Desengraxante Mavaro 500g",            desc: "Limpa graxa e óleo das mãos sem abrasivo nem solvente.",                    foto: "creme-desengraxante.webp",        opcoes: "" },
 
   // ---------- CHUVA ----------
   { id: "capa-chuva-amarela",   cat: "chuva", nome: "Capa de Chuva Amarela",            desc: "Capa longa com capuz, fácil de ver na obra.",          foto: "capa-chuva-amarela.webp",          opcoes: "tamanho" },
