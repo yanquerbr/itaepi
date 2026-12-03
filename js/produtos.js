@@ -4,6 +4,7 @@
 //  - foto: nome do arquivo na pasta img (deixe "" se ainda não tem foto)
 //  - opcoes: "tamanho", "numero", "cor", "corCapacete" ou "" (sem opção)
 //  - ca: número do CA (deixe "" se ainda não tem)
+//  - caPorOpcao: quando cada cor/tamanho tem um CA diferente, ex.: { "Preta": "42899", "Branca": "46933" }
 // ============================================================
 
 const CATEGORIAS = [
@@ -20,18 +21,17 @@ const CATEGORIAS = [
 
 const PRODUTOS = [
   // ---------- LUVAS ----------
-  { id: "luva-vaqueta",      cat: "luvas", nome: "Luva Vaqueta Mista",        desc: "Couro resistente. Ideal para montagem, manutenção e uso geral.",      foto: "luva-vaqueta.webp",          opcoes: "tamanho" },
-  { id: "luva-pigmentada",   cat: "luvas", nome: "Luva Pigmentada",           desc: "Mais firmeza para segurar tijolos e ferramentas.",                    foto: "luva-pigmentada.webp",       opcoes: "tamanho" },
-  { id: "luva-pano",         cat: "luvas", nome: "Luva de Pano",              desc: "Tricotada, preta ou branca, com pontos antiderrapantes.",             foto: "luva-pano.webp",             opcoes: "" },
-  { id: "luva-pu",           cat: "luvas", nome: "Luva PU",                   desc: "Leve e com ótimo tato para montagem e trabalhos de precisão.",       foto: "luva-pu.webp",               opcoes: "tamanho" },
-  { id: "luva-nitrilon",     cat: "luvas", nome: "Luva Nitrilon",             desc: "Palma emborrachada que segura firme, mesmo com óleo e umidade.",     foto: "luva-nitrilon.webp",         opcoes: "tamanho" },
-  { id: "luva-latex",        cat: "luvas", nome: "Luva Látex",                desc: "Protege as mãos na limpeza e no contato com água e produtos.",       foto: "luva-latex.webp",            opcoes: "tamanho" },
-  { id: "luva-vulcanizada",  cat: "luvas", nome: "Luva Vulcanizada",          desc: "Pega firme para carga, descarga e materiais pesados.",               foto: "luva-vulcanizada.webp",      opcoes: "tamanho" },
-  { id: "luva-anticorte",    cat: "luvas", nome: "Luva Anticorte",            desc: "Proteção contra cortes no manuseio de chapas e vidros.",             foto: "luva-anticorte.webp",        opcoes: "tamanho" },
+  { id: "luva-vaqueta",      cat: "luvas", nome: "Luva Vaqueta Mista",        desc: "Couro resistente. Ideal para montagem, manutenção e uso geral.",      foto: "luva-vaqueta.webp",          opcoes: "tamanho", ca: "17074" },
+  { id: "luva-pigmentada",   cat: "luvas", nome: "Luva Pigmentada (de pano)", desc: "Tricotada com pontos antiderrapantes. Preta ou branca.",            foto: "luva-pano.webp",             opcoes: "corLuva", caPorOpcao: { "Preta": "42899", "Branca": "46933" } },
+  { id: "luva-pu",           cat: "luvas", nome: "Luva PU",                   desc: "Leve e com ótimo tato para montagem e trabalhos de precisão.",       foto: "luva-pu.webp",               opcoes: "tamanhoMG", caPorOpcao: { "M (8)": "42405", "G (9)": "32034" } },
+  { id: "luva-nitrilon",     cat: "luvas", nome: "Luva Nitrilon",             desc: "Palma emborrachada que segura firme, mesmo com óleo e umidade.",     foto: "luva-nitrilon.webp",         opcoes: "tamanhoMG", ca: "42409" },
+  { id: "luva-latex",        cat: "luvas", nome: "Luva Látex",                desc: "Protege as mãos na limpeza e no contato com água e produtos.",       foto: "luva-latex.webp",            opcoes: "tamanho", ca: "33333" },
+  { id: "luva-vulcanizada",  cat: "luvas", nome: "Luva Vulcanizada",          desc: "Pega firme para carga, descarga e materiais pesados.",               foto: "luva-vulcanizada.webp",      opcoes: "tamanho", ca: "42252" },
+  { id: "luva-anticorte",    cat: "luvas", nome: "Luva Anticorte",            desc: "Proteção contra cortes no manuseio de chapas e vidros.",             foto: "luva-anticorte.webp",        opcoes: "tamanho", ca: "32036" },
   { id: "luva-gorila",       cat: "luvas", nome: "Luva Gorila Anti-impacto",  desc: "Reforço no dorso contra pancadas e esmagamento.",                    foto: "luva-gorila.webp",           opcoes: "tamanho" },
-  { id: "luva-raspa-curta",  cat: "luvas", nome: "Luva Raspa Curta",          desc: "Couro de raspa para serviços pesados e abrasivos.",                  foto: "luva-raspa-curta.webp",      opcoes: "" },
+  { id: "luva-raspa-curta",  cat: "luvas", nome: "Luva Raspa Curta",          desc: "Couro de raspa para serviços pesados e abrasivos.",                  foto: "luva-raspa-curta.webp",      opcoes: "", ca: "12869" },
   { id: "luva-raspa",        cat: "luvas", nome: "Luva Raspa Cano Longo",     desc: "Protege mãos e antebraços do calor e das fagulhas da solda.",        foto: "luva-raspa.webp",            opcoes: "" },
-  { id: "luva-alta-temp",    cat: "luvas", nome: "Luva Alta Temperatura",     desc: "Para solda e trabalhos perto de calor intenso.",                     foto: "luva-alta-temperatura.webp", opcoes: "" },
+  { id: "luva-alta-temp",    cat: "luvas", nome: "Luva Alta Temperatura",     desc: "Para solda e trabalhos perto de calor intenso.",                     foto: "luva-alta-temperatura.webp", opcoes: "", ca: "39333" },
 
   // ---------- CALÇADOS ----------
   { id: "botina-pvc",       cat: "calcados", nome: "Botina de Elástico Bico de PVC", desc: "Calça fácil, biqueira de PVC e sem partes de metal: serve também para eletricista.", foto: "botina-elastico.webp",  opcoes: "numero", ca: "37385" },
@@ -86,6 +86,8 @@ const OPCOES = {
   numero:  { rotulo: "Numeração",     valores: ["35","36","37","38","39","40","41","42","43","44","45"], padrao: "41" },
   corCapacete: { rotulo: "Cor do capacete", valores: ["Branco", "Amarelo", "Azul", "Vermelho", "Verde", "Laranja", "Cinza", "Preto"], padrao: "Branco" },
   lente2:  { rotulo: "Lente", valores: ["Incolor", "Escura"], padrao: "Incolor" },
+  corLuva: { rotulo: "Cor", valores: ["Preta", "Branca"], padrao: "Preta" },
+  tamanhoMG: { rotulo: "Tamanho", valores: ["M (8)", "G (9)"], padrao: "G (9)" },
   cor:     { rotulo: "Cor da lente",  valores: ["Incolor", "Cinza", "Verde", "Amarelo"], padrao: "Incolor" }
 };
 

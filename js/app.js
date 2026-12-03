@@ -52,11 +52,17 @@
     return `<select ${attrs} aria-label="${o.rotulo}">${o.valores.map((v) => `<option${v === (valor || o.padrao) ? " selected" : ""}>${v}</option>`).join("")}</select>`;
   }
 
+  // CA do produto (alguns têm CA diferente por cor/tamanho)
+  const caDe = (p, opcao) => (p.caPorOpcao && p.caPorOpcao[opcao]) || p.ca || "";
+  const todosCAs = (p) => p.caPorOpcao ? [...new Set(Object.values(p.caPorOpcao))].join(" / ") : (p.ca || "");
+
   function descOpcao(p, opcao) {
     if (!opcao) return "";
     if (p.opcoes === "tamanho") return "tam. " + opcao;
     if (p.opcoes === "numero") return "nº " + opcao;
     if (p.opcoes === "cor") return opcao.toLowerCase();
+    if (p.opcoes === "corLuva") return "cor " + opcao.toLowerCase();
+    if (p.opcoes === "tamanhoMG") return "tam. " + opcao;
     if (p.opcoes === "lente2") return "lente " + opcao.toLowerCase();
     if (p.opcoes === "corCapacete") return "cor " + opcao.toLowerCase();
     return opcao;
@@ -185,14 +191,14 @@
     function desenhar() {
       $$("[data-f]", app).forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === filtro));
       const lista = PRODUTOS.filter((p) => (filtro === "todos" || p.cat === filtro) &&
-        (!termo || normal(p.nome + " " + p.desc + " " + (p.ca || "") + " " + catPorId[p.cat].nome).includes(normal(termo))));
+        (!termo || normal(p.nome + " " + p.desc + " " + todosCAs(p) + " " + catPorId[p.cat].nome).includes(normal(termo))));
       $("#contagem").textContent = `Mostrando ${lista.length} de ${PRODUTOS.length} produtos · Preços sob consulta`;
       $("#grade").innerHTML = lista.length ? lista.map((p) => `
         <article class="prod">
           ${foto(p.foto, p.nome, p.nome)}
           <span class="etiqueta">${esc(catPorId[p.cat].nome)}</span>
           <h2>${esc(p.nome)}</h2>
-          ${p.ca ? `<span class="ca">CA ${esc(p.ca)}</span>` : ""}
+          ${todosCAs(p) ? `<span class="ca">CA ${esc(todosCAs(p))}</span>` : ""}
           <p>${esc(p.desc)}</p>
           <div class="prod-acoes">
             ${seletor(p.opcoes, "", `data-op="${p.id}"`)}
@@ -236,7 +242,7 @@
       grupos[kit].forEach((i) => {
         const p = prodPorId[i.id]; if (!p) return;
         const op = descOpcao(p, i.opcao);
-        linhas.push("• " + i.qtd + "x " + p.nome + (op ? " – " + op : "") + (p.ca ? " – CA " + p.ca : ""));
+        linhas.push("• " + i.qtd + "x " + p.nome + (op ? " – " + op : "") + (caDe(p, i.opcao) ? " – CA " + caDe(p, i.opcao) : ""));
       });
     });
     if (dados.obs) linhas.push("", "Obs.: " + dados.obs);
@@ -248,7 +254,7 @@
     if (!LOJA.supabaseUrl || !LOJA.supabaseKey) return;
     const itens = carrinho.map((i) => {
       const p = prodPorId[i.id] || {};
-      return { id: i.id, nome: p.nome || i.id, cat: p.cat || "", ca: p.ca || "", opcao: descOpcao(p, i.opcao), qtd: i.qtd, kit: i.kit || "" };
+      return { id: i.id, nome: p.nome || i.id, cat: p.cat || "", ca: caDe(p, i.opcao), opcao: descOpcao(p, i.opcao), qtd: i.qtd, kit: i.kit || "" };
     }).slice(0, 200);
     const corpo = {
       nome: (dados.nome || "").slice(0, 120), empresa: (dados.empresa || "").slice(0, 160) || null, cnpj: (dados.cnpj || "").slice(0, 20) || null,
@@ -292,7 +298,7 @@
             <div class="item">
               ${foto(p.foto, "", "")}
               <div>
-                <p class="item-nome">${esc(p.nome)}${p.ca ? ` <small class="ca">CA ${esc(p.ca)}</small>` : ""}</p>
+                <p class="item-nome">${esc(p.nome)}${caDe(p, i.opcao) ? ` <small class="ca">CA ${esc(caDe(p, i.opcao))}</small>` : ""}</p>
                 ${i.kit ? `<div class="item-kit">${esc(i.kit)}</div>` : ""}
                 ${seletor(p.opcoes, i.opcao, `data-opcao="${n}"`)}
               </div>
