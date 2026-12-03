@@ -13,7 +13,9 @@
   /* ---------- Armazenamento (fica salvo no navegador do cliente) ---------- */
   const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch (e) { return padrao; } };
   const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  let carrinho = ler("itaepi_carrinho", []);
+  // Tira do carrinho produtos que saíram do catálogo (senão o contador fica errado)
+  let carrinho = ler("itaepi_carrinho", []).filter((i) => i && prodPorId[i.id] && i.qtd > 0);
+  gravar("itaepi_carrinho", carrinho);
   let dados = ler("itaepi_dados", { receber: "Entrega" });
 
   function salvarCarrinho() {
