@@ -9,7 +9,7 @@
 
 const CATEGORIAS = [
   { id: "luvas",        nome: "Luvas",             resumo: "Vaqueta, raspa, PU, nitrilon, látex, anticorte…", foto: "luva-vaqueta.webp" },
-  { id: "calcados",     nome: "Calçados",          resumo: "Botinas bico PVC, composite, nobuck, manobreiro e sem bico", foto: "botina-elastico.webp" },
+  { id: "calcados",     nome: "Calçados",          resumo: "Botinas bico PVC, composite, nobuck, manobreiro e sapato", foto: "botina-elastico.webp" },
   { id: "oculos",       nome: "Óculos",            resumo: "Águia, RJ e de sobrepor", foto: "oculos-aguia.webp" },
   { id: "capacetes",    nome: "Capacetes",         resumo: "Capacete de segurança", foto: "capacete.webp" },
   { id: "auditiva",     nome: "Proteção auditiva", resumo: "Plugs de silicone e espuma, abafador concha", foto: "plug-silicone-15db.webp" },
@@ -36,10 +36,9 @@ const PRODUTOS = [
   // ---------- CALÇADOS ----------
   { id: "botina-pvc",       cat: "calcados", nome: "Botina de Elástico Bico de PVC", desc: "Calça fácil, biqueira de PVC e sem partes de metal: serve também para eletricista.", foto: "botina-elastico.webp",  opcoes: "numero", ca: "37385" },
   { id: "botina-composite", cat: "calcados", nome: "Botina Bico Composite",          desc: "Biqueira de composite: leve, não conduz eletricidade nem frio.",                  foto: "botina-composite.webp", opcoes: "numero", ca: "45682" },
-  { id: "botina-nobuck",    cat: "calcados", nome: "Botina Nobuck Marluvas",         desc: "Couro nobuck com cadarço, confortável e resistente.",                             foto: "botina-nobuck.webp",    opcoes: "numero" },
-  { id: "botina-manobreiro", cat: "calcados", nome: "Botina Manobreiro",             desc: "Cano mais alto com cadarço, mais firmeza no tornozelo.",                          foto: "botina-manobreiro.webp", opcoes: "numero" },
-  { id: "botina-sem-bico",  cat: "calcados", nome: "Botina sem Bico",                desc: "Botina de elástico sem biqueira, para quem não precisa de bico.",                 foto: "botina-sem-bico.webp",  opcoes: "numero" },
-  { id: "sapato-sem-bico",  cat: "calcados", nome: "Sapato sem Bico",                desc: "Sapato de segurança baixo, leve para o dia a dia.",                               foto: "sapato-sem-bico.webp",  opcoes: "numero" },
+  { id: "botina-nobuck",    cat: "calcados", nome: "Botina Nobuck Marluvas",         desc: "Couro nobuck com cadarço, confortável e resistente.",                             foto: "botina-nobuck.webp",    opcoes: "numero", ca: "45611" },
+  { id: "botina-manobreiro", cat: "calcados", nome: "Botina Manobreiro Bracol",      desc: "Cano mais alto com cadarço, mais firmeza no tornozelo.",                          foto: "botina-manobreiro.webp", opcoes: "numero", ca: "48582" },
+  { id: "sapato-sem-bico",  cat: "calcados", nome: "Sapato sem Bico",                desc: "Sapato de segurança baixo, leve para o dia a dia.",                               foto: "sapato-sem-bico.webp",  opcoes: "numero", ca: "16478" },
 
   // ---------- ÓCULOS ----------
   { id: "oculos-aguia",    cat: "oculos", nome: "Óculos Águia",       desc: "4 cores: incolor, cinza, verde e amarelo.", foto: "oculos-aguia.webp",    opcoes: "cor" },
