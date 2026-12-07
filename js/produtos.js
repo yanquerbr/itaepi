@@ -4,6 +4,7 @@
 //  - foto: nome do arquivo na pasta img (deixe "" se ainda não tem foto)
 //  - opcoes: "tamanho", "numero", "cor", "corCapacete" ou "" (sem opção)
 //  - ca: número do CA (deixe "" se ainda não tem)
+//  - fotoPorOpcao: foto diferente para cada cor, ex.: { "Âmbar": "giroflex-ambar.webp", "Azul": "giroflex-azul.webp" }
 //  - caPorOpcao: quando cada cor/tamanho tem um CA diferente, ex.: { "Preta": "42899", "Branca": "46933" }
 // ============================================================
 
@@ -13,7 +14,7 @@ const CATEGORIAS = [
   { id: "oculos",       nome: "Óculos",            resumo: "Águia, RJ e de sobrepor", foto: "oculos-aguia.webp" },
   { id: "capacetes",    nome: "Capacetes",         resumo: "Capacete de segurança", foto: "capacete.webp" },
   { id: "auditiva",     nome: "Proteção auditiva", resumo: "Plugs de silicone e espuma, abafador concha", foto: "plug-silicone-15db.webp" },
-  { id: "visibilidade", nome: "Visibilidade",      resumo: "Colete refletivo e bandeirola de sinalização", foto: "colete.webp" },
+  { id: "visibilidade", nome: "Visibilidade",      resumo: "Colete, bandeirola e giroflex de sinalização", foto: "colete.webp" },
   { id: "solda",        nome: "Solda e raspa",     resumo: "Máscara de solda, avental, blusão e perneira de raspa", foto: "mascara-solda.webp" },
   { id: "pele",         nome: "Cremes e pele",     resumo: "Creme protetor, protetor solar e desengraxante", foto: "creme-luvex-special.webp" },
   { id: "chuva",        nome: "Chuva",             resumo: "Capa de chuva e conjuntos impermeáveis", foto: "capa-chuva-amarela.webp" }
@@ -53,6 +54,7 @@ const PRODUTOS = [
   { id: "concha-capacete",  cat: "auditiva", nome: "Abafador Concha para Capacete", desc: "Encaixa no capacete de segurança.",                       foto: "concha-capacete.webp",    opcoes: "", ca: "28007" },
   { id: "concha-comum",     cat: "auditiva", nome: "Abafador Concha Comum",  desc: "Com arco na cabeça, para ruído alto e contínuo.",                foto: "concha-comum.webp",       opcoes: "", ca: "19079" },
   { id: "bandeirola", cat: "visibilidade", nome: "Bandeirola de Sinalização", desc: "Haste com bandeira refletiva para veículos e máquinas em obra e mineração.", foto: "bandeirola.webp", opcoes: "" },
+  { id: "giroflex-dni", cat: "visibilidade", nome: "Giroflex Giroled DNI", desc: "Sinalizador de LED com ímã e plug para acendedor. Bivolt 12/24V, Ø10 x 18 cm.", foto: "giroflex-ambar.webp", opcoes: "corGiroflex", fotoPorOpcao: { "Âmbar": "giroflex-ambar.webp", "Azul": "giroflex-azul.webp" } },
   { id: "colete",   cat: "visibilidade", nome: "Colete Refletivo",      desc: "Deixa o trabalhador visível perto de máquinas e veículos.", foto: "colete.webp",   opcoes: "" },
 
   // ---------- SOLDA E RASPA ----------
@@ -88,6 +90,7 @@ const OPCOES = {
   lente2:  { rotulo: "Lente", valores: ["Incolor", "Escura"], padrao: "Incolor" },
   corLuva: { rotulo: "Cor", valores: ["Preta", "Branca"], padrao: "Preta" },
   tamanhoMG: { rotulo: "Tamanho", valores: ["M (8)", "G (9)"], padrao: "G (9)" },
+  corGiroflex: { rotulo: "Cor", valores: ["Âmbar", "Azul"], padrao: "Âmbar" },
   cor:     { rotulo: "Cor da lente",  valores: ["Incolor", "Cinza", "Verde", "Amarelo"], padrao: "Incolor" }
 };
 

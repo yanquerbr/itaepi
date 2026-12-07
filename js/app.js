@@ -63,6 +63,7 @@
     if (p.opcoes === "tamanho") return "tam. " + opcao;
     if (p.opcoes === "numero") return "nº " + opcao;
     if (p.opcoes === "cor") return opcao.toLowerCase();
+    if (p.opcoes === "corGiroflex") return "cor " + opcao.toLowerCase();
     if (p.opcoes === "corLuva") return "cor " + opcao.toLowerCase();
     if (p.opcoes === "tamanhoMG") return "tam. " + opcao;
     if (p.opcoes === "lente2") return "lente " + opcao.toLowerCase();
@@ -196,7 +197,7 @@
         (!termo || normal(p.nome + " " + p.desc + " " + todosCAs(p) + " " + catPorId[p.cat].nome).includes(normal(termo))));
       $("#contagem").textContent = `Mostrando ${lista.length} de ${PRODUTOS.length} produtos · Preços sob consulta`;
       $("#grade").innerHTML = lista.length ? lista.map((p) => `
-        <article class="prod">
+        <article class="prod" data-prod="${p.id}">
           ${foto(p.foto, p.nome, p.nome)}
           <span class="etiqueta">${esc(catPorId[p.cat].nome)}</span>
           <h2>${esc(p.nome)}</h2>
@@ -224,7 +225,15 @@
         avisar(p.nome + (sel ? " (" + descOpcao(p, sel.value) + ")" : "") + " adicionado.");
       }
     }
-    limparAoSair = () => app.removeEventListener("click", cliqueCatalogo);
+    function trocaFoto(e) {
+      const sel = e.target.closest("[data-op]"); if (!sel) return;
+      const p = prodPorId[sel.dataset.op];
+      const nova = p && p.fotoPorOpcao && p.fotoPorOpcao[sel.value];
+      const img = nova && sel.closest(".prod").querySelector(".foto img");
+      if (img) img.src = "img/" + nova;
+    }
+    app.addEventListener("change", trocaFoto);
+    limparAoSair = () => { app.removeEventListener("click", cliqueCatalogo); app.removeEventListener("change", trocaFoto); };
     $("#busca").addEventListener("input", (e) => { termo = e.target.value.trim(); if (termo) filtro = "todos"; desenhar(); });
     desenhar();
   }
@@ -298,7 +307,7 @@
             const p = prodPorId[i.id]; if (!p) return "";
             return `
             <div class="item">
-              ${foto(p.foto, "", "")}
+              ${foto((p.fotoPorOpcao && p.fotoPorOpcao[i.opcao]) || p.foto, "", "")}
               <div>
                 <p class="item-nome">${esc(p.nome)}${caDe(p, i.opcao) ? ` <small class="ca">CA ${esc(caDe(p, i.opcao))}</small>` : ""}</p>
                 ${i.kit ? `<div class="item-kit">${esc(i.kit)}</div>` : ""}
