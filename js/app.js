@@ -198,11 +198,12 @@
       $("#contagem").textContent = `Mostrando ${lista.length} de ${PRODUTOS.length} produtos · Preços sob consulta`;
       $("#grade").innerHTML = lista.length ? lista.map((p) => `
         <article class="prod" data-prod="${p.id}">
-          ${foto(p.foto, p.nome, p.nome)}
+          <a href="#/produto/${p.id}" class="prod-link" aria-label="Ver detalhes de ${esc(p.nome)}">${foto(p.foto, p.nome, p.nome)}</a>
           <span class="etiqueta">${esc(catPorId[p.cat].nome)}</span>
-          <h2>${esc(p.nome)}</h2>
+          <h2><a href="#/produto/${p.id}" class="prod-link">${esc(p.nome)}</a></h2>
           ${todosCAs(p) ? `<span class="ca">CA ${esc(todosCAs(p))}</span>` : ""}
           <p>${esc(p.desc)}</p>
+          <a href="#/produto/${p.id}" class="ver-mais">Ver detalhes →</a>
           <div class="prod-acoes">
             ${seletor(p.opcoes, "", `data-op="${p.id}"`)}
             <button type="button" class="btn" data-add="${p.id}">+ Adicionar ao orçamento</button>
@@ -411,6 +412,76 @@
     atualizarPrevia();
   }
 
+  /* ---------- Página do produto ---------- */
+  function paginaProduto(id) {
+    const p = prodPorId[id];
+    if (!p) { app.innerHTML = `<div class="container"><div class="vazio" style="margin:30px 0 56px">Produto não encontrado. <a href="#/produtos">Ver todos os produtos</a></div></div>`; return; }
+    const d = (typeof DETALHES !== "undefined" && DETALHES[id]) || {};
+    const c = catPorId[p.cat];
+    const op = OPCOES[p.opcoes];
+    const lista = (arr) => arr && arr.length ? `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+    const fotoDe = (v) => (p.fotoPorOpcao && p.fotoPorOpcao[v]) || p.foto;
+    const caTexto = p.caPorOpcao ? Object.entries(p.caPorOpcao).map(([k, v]) => `<li><b>${esc(k)}:</b> CA ${esc(v)}</li>`).join("") : (p.ca ? `<li>CA ${esc(p.ca)}</li>` : "");
+    const relacionados = PRODUTOS.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+    app.innerHTML = `
+    <div class="container">
+      <p class="migalha"><a href="#/">Início</a> › <a href="#/produtos">Produtos</a> › <a href="#/produtos?cat=${c.id}">${esc(c.nome)}</a> › ${esc(p.nome)}</p>
+      <div class="pp">
+        <div class="pp-foto" id="pp-foto">${foto(fotoDe(op ? op.padrao : ""), p.nome, p.nome)}</div>
+        <div class="pp-info">
+          <span class="etiqueta">${esc(c.nome)}</span>
+          <h1>${esc(p.nome)}</h1>
+          <span class="ca" id="pp-ca" ${caDe(p, op ? op.padrao : "") ? "" : "hidden"}>CA ${esc(caDe(p, op ? op.padrao : ""))}</span>
+          <p class="pp-desc">${esc(p.desc)}</p>
+          ${op ? `<div class="form-campo"><label for="pp-op">${op.rotulo}</label>${seletor(p.opcoes, "", 'id="pp-op" class="campo"')}</div>` : ""}
+          <div class="pp-compra">
+            <div class="qtd" role="group" aria-label="Quantidade">
+              <button type="button" id="pp-menos" aria-label="Diminuir">−</button>
+              <input type="number" id="pp-qtd" min="1" value="1" inputmode="numeric" aria-label="Quantidade">
+              <button type="button" id="pp-mais" aria-label="Aumentar">+</button>
+            </div>
+            <button type="button" class="btn" id="pp-add">+ Adicionar ao orçamento</button>
+          </div>
+          <div class="pp-links">
+            <a class="btn btn-whats" href="${linkWhats("Olá! Tenho uma dúvida sobre: " + p.nome)}" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
+            <a class="link-ml-claro" href="${LOJA.mercadolivre}" target="_blank" rel="noopener">Quer só 1 unidade? Veja no Mercado Livre →</a>
+          </div>
+          <p class="pp-selos">✓ Preço sob consulta &nbsp; ✓ Nota fiscal &nbsp; ✓ Faturado para empresas &nbsp; ✓ Envio para todo o Brasil</p>
+        </div>
+      </div>
+
+      <div class="pp-secoes">
+        ${d.sobre ? `<section class="caixa"><h2>Sobre o produto</h2><p>${esc(d.sobre)}</p></section>` : ""}
+        ${d.uso ? `<section class="caixa"><h2>Indicado para</h2>${lista(d.uso)}</section>` : ""}
+        ${d.detalhes ? `<section class="caixa"><h2>Características</h2>${lista(d.detalhes)}</section>` : ""}
+        ${op ? `<section class="caixa"><h2>${op.rotulo === "Numeração" ? "Numerações" : "Opções"} disponíveis</h2><div class="pp-chips">${op.valores.map((v) => `<span>${esc(v)}</span>`).join("")}</div></section>` : ""}
+        ${d.cuidados ? `<section class="caixa"><h2>Uso e cuidados</h2>${lista(d.cuidados)}</section>` : ""}
+        <section class="caixa"><h2>Certificado de Aprovação (CA)</h2>
+          ${caTexto ? `<ul>${caTexto}</ul><p class="letra">O CA é o registro do EPI no Ministério do Trabalho. Você pode conferir a validade no <a href="https://caepi.mte.gov.br/internet/ConsultaCAInternet.aspx" target="_blank" rel="noopener">site oficial de consulta de CA</a>.</p>` : `<p>Este produto não exige CA.</p>`}
+        </section>
+      </div>
+
+      ${relacionados.length ? `<h2 class="pp-rel-titulo">Veja também em ${esc(c.nome)}</h2>
+      <div class="cats pp-rel">${relacionados.map((r) => `<a class="cat" href="#/produto/${r.id}">${foto(r.foto, "", r.nome)}<strong>${esc(r.nome)}</strong><span>${esc(r.desc)}</span></a>`).join("")}</div>` : ""}
+    </div>`;
+
+    const sel = $("#pp-op"), qtd = $("#pp-qtd");
+    if (sel) sel.addEventListener("change", () => {
+      const ca = caDe(p, sel.value), el = $("#pp-ca");
+      el.hidden = !ca; el.textContent = "CA " + ca;
+      $("#pp-foto").innerHTML = foto(fotoDe(sel.value), p.nome, p.nome);
+    });
+    $("#pp-menos").addEventListener("click", () => { qtd.value = Math.max(1, (parseInt(qtd.value, 10) || 1) - 1); });
+    $("#pp-mais").addEventListener("click", () => { qtd.value = (parseInt(qtd.value, 10) || 0) + 1; });
+    $("#pp-add").addEventListener("click", (e) => {
+      const n = Math.max(1, parseInt(qtd.value, 10) || 1);
+      adicionar(p.id, sel ? sel.value : "", n);
+      e.target.textContent = "✓ Adicionado"; e.target.classList.add("ok");
+      setTimeout(() => { e.target.textContent = "+ Adicionar ao orçamento"; e.target.classList.remove("ok"); }, 1400);
+      avisar(n + "x " + p.nome + (sel ? " (" + descOpcao(p, sel.value) + ")" : "") + " adicionado.");
+    });
+  }
+
   /* ---------- Política de privacidade ---------- */
   function paginaPrivacidade() {
     app.innerHTML = `
@@ -434,7 +505,8 @@
     const params = new URLSearchParams(consulta || "");
     const rota = caminho.replace(/^\//, "");
     $$(".menu a").forEach((a) => a.classList.toggle("ativo", !a.dataset.ir && a.getAttribute("href") === "#/" + rota));
-    if (rota === "produtos") { paginaProdutos(params); document.title = "Produtos – ItaEPI"; }
+    if (rota.startsWith("produto/")) { const pid = decodeURIComponent(rota.slice(8)); paginaProduto(pid); document.title = ((prodPorId[pid] || {}).nome || "Produto") + " – ItaEPI"; }
+    else if (rota === "produtos") { paginaProdutos(params); document.title = "Produtos – ItaEPI"; }
     else if (rota === "orcamento") { paginaOrcamento(); document.title = "Meu orçamento – ItaEPI"; }
     else if (rota === "privacidade") { paginaPrivacidade(); document.title = "Política de privacidade – ItaEPI"; }
     else { paginaInicio(); document.title = "ItaEPI – EPIs em Itaúna/MG com envio para todo o Brasil"; }
