@@ -13,7 +13,7 @@ const CATEGORIAS = [
   { id: "oculos",       nome: "Óculos",            resumo: "Águia, RJ e de sobrepor", foto: "oculos-aguia.webp" },
   { id: "capacetes",    nome: "Capacetes",         resumo: "Capacete de segurança", foto: "capacete.webp" },
   { id: "auditiva",     nome: "Proteção auditiva", resumo: "Plugs de silicone e espuma, abafador concha", foto: "plug-silicone-15db.webp" },
-  { id: "visibilidade", nome: "Visibilidade",      resumo: "Colete refletivo", foto: "colete.webp" },
+  { id: "visibilidade", nome: "Visibilidade",      resumo: "Colete refletivo e bandeirola de sinalização", foto: "colete.webp" },
   { id: "solda",        nome: "Solda e raspa",     resumo: "Máscara de solda, avental, blusão e perneira de raspa", foto: "mascara-solda.webp" },
   { id: "pele",         nome: "Cremes e pele",     resumo: "Creme protetor, protetor solar e desengraxante", foto: "creme-luvex-special.webp" },
   { id: "chuva",        nome: "Chuva",             resumo: "Capa de chuva e conjuntos impermeáveis", foto: "capa-chuva-amarela.webp" }
@@ -52,6 +52,7 @@ const PRODUTOS = [
   { id: "plug-espuma",      cat: "auditiva", nome: "Plug de Espuma",         desc: "Macio e descartável, se molda ao ouvido.",                       foto: "plug-espuma.webp",        opcoes: "", ca: "5674" },
   { id: "concha-capacete",  cat: "auditiva", nome: "Abafador Concha para Capacete", desc: "Encaixa no capacete de segurança.",                       foto: "concha-capacete.webp",    opcoes: "", ca: "28007" },
   { id: "concha-comum",     cat: "auditiva", nome: "Abafador Concha Comum",  desc: "Com arco na cabeça, para ruído alto e contínuo.",                foto: "concha-comum.webp",       opcoes: "", ca: "19079" },
+  { id: "bandeirola", cat: "visibilidade", nome: "Bandeirola de Sinalização", desc: "Haste com bandeira refletiva para veículos e máquinas em obra e mineração.", foto: "bandeirola.webp", opcoes: "" },
   { id: "colete",   cat: "visibilidade", nome: "Colete Refletivo",      desc: "Deixa o trabalhador visível perto de máquinas e veículos.", foto: "colete.webp",   opcoes: "" },
 
   // ---------- SOLDA E RASPA ----------
