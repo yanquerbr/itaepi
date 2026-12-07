@@ -47,7 +47,7 @@ const PRODUTOS = [
   { id: "oculos-sobrepor", cat: "oculos", nome: "Óculos de Sobrepor", desc: "Usa por cima dos óculos de grau. Lente incolor ou escura.", foto: "oculos-sobrepor.webp", opcoes: "lente2", caPorOpcao: { "Incolor": "6942", "Escura": "35763" } },
 
   // ---------- CABEÇA, OUVIDO E VISIBILIDADE ----------
-  { id: "capacete", cat: "capacetes",    nome: "Capacete de Segurança", desc: "Protege a cabeça contra quedas de objetos e batidas. Várias cores.", foto: "capacete.webp", opcoes: "corCapacete", ca: "31469" },
+  { id: "capacete", cat: "capacetes",    nome: "Capacete de Segurança", desc: "Protege a cabeça contra quedas de objetos e batidas. Várias cores.", foto: "capacete.webp", opcoes: "corCapacete", ca: "31469", fotoPorOpcao: { "Branco": "capacete-branco.webp", "Amarelo": "capacete-amarelo.webp", "Azul": "capacete-azul.webp", "Vermelho": "capacete-vermelho.webp", "Verde": "capacete-verde.webp", "Laranja": "capacete-laranja.webp", "Cinza": "capacete-cinza.webp", "Preto": "capacete-preto.webp" } },
   { id: "plug-silicone-15", cat: "auditiva", nome: "Plug de Silicone 15dB",  desc: "Protetor de inserção reutilizável, com cordão e estojo.",       foto: "plug-silicone-15db.webp", opcoes: "", ca: "19578" },
   { id: "plug-silicone-18", cat: "auditiva", nome: "Plug de Silicone 18dB",  desc: "Mais atenuação de ruído, com cordão e estojo.",                  foto: "plug-silicone-18db.webp", opcoes: "", ca: "11512" },
   { id: "plug-espuma",      cat: "auditiva", nome: "Plug de Espuma",         desc: "Macio e descartável, se molda ao ouvido.",                       foto: "plug-espuma.webp",        opcoes: "", ca: "5674" },
